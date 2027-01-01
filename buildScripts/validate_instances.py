@@ -1,8 +1,9 @@
 """SHACL + schema validation of the CGMES 3.0 and NCP 2.5 instance files.
 
 Which files are validated with which shapes is in validation/cgmes-3.0.ttl and
-validation/ncp-2.5.ttl, manifests of the W3C SHACL test suite. An entry names a
-dataset (one file) or a model (several files) and its shapes graph.
+validation/ncp-2.5.ttl, in the vocabulary of the W3C SHACL test suite. An entry
+names a dataset (one file) or a model (several files) and its shapes graph.
+buildScripts/generate_validation.py writes them.
 
 A model is validated in two passes: constraints that count within a dataset run
 on each file alone (data_scope=), everything else on the files of the model and
@@ -118,10 +119,8 @@ def shape_files(manifest, shapes_graph, files, imports):
 
 
 def file_paths(manifest, data, relation):
-    """The files *data* names with *relation*; a model stands for its dcterms:hasPart."""
-    named = [part for value in manifest.objects(data, relation)
-             for part in list(manifest.objects(value, DCTERMS.hasPart)) or [value]]
-    return sorted(repo_path(iri) for iri in named)
+    """The files *data* names with *relation*."""
+    return sorted(repo_path(iri) for iri in manifest.objects(data, relation))
 
 
 def repo_path(iri):
@@ -130,11 +129,9 @@ def repo_path(iri):
 
 def read_manifest(release, apl_dir):
     """The models of validation/<release>.ttl; every file of a model has a dataset entry."""
-    manifest = rdflib.Graph()
-    for name in RELEASES:   # an NC model requires CGMES models
-        manifest.parse(MANIFESTS / f"{name}.ttl")
+    manifest = rdflib.Graph().parse(MANIFESTS / f"{release}.ttl")
     files, imports = index_shapes(apl_dir)
-    entries = manifest.value(rdflib.URIRef((MANIFESTS / f"{release}.ttl").as_uri()), MF.entries)
+    entries = next(manifest.objects(None, MF.entries))
 
     models, datasets = [], {}
     for entry in manifest.items(entries):
