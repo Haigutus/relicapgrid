@@ -13,8 +13,8 @@
 #   that need all of them. dcterms:hasPart are the files of the model: their findings are reported.
 #   dcterms:requires are the files, or the model whose files, they refer to: loaded, not reported.
 #
-# Of the shapes of a dataset, the constraints that count within it (cardinality, sh:closed, class counts)
-# run on the file alone. The others can refer to objects in other files, so they run with the model.
+# Of the shapes of a dataset, the constraints that count within it (cardinality, sh:closed, class counts,
+# the classes of the profile) run on the file alone. The others can refer to objects in other files, so they run with the model.
 #
 # A new file needs a dataset entry and a place in the dcterms:hasPart of its model
 # (tests/test_validation_manifest.py checks both). When it refers to objects in files of another area,

@@ -90,4 +90,5 @@ jobs:
         run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check that every instance file has its entry in validation/
+        if: ${{ !cancelled() }}   # also when the validation stopped on a renamed file
         run: uv run pytest tests/test_validation_manifest.py
