@@ -1,4 +1,4 @@
-name: SHACL validation (PROF-driven)
+name: SHACL validation
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     paths:
       - Instance/**
       - buildScripts/validate_instances.py
-      - buildScripts/prof_map.py
+      - validation/**
       - .github/workflows/shacl_validation.yml
       - pyproject.toml
 
@@ -16,13 +16,13 @@ permissions:
 
 jobs:
   shacl-validation:
-    name: Validate all instances via PROF-mapped SHACL
+    name: Validate all instances
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
       # application-profiles-library only links CGMES/ and NCP/ as submodules
-      # since 2026-10-15; check out the two AP repos (PROF + SHACL) directly
+      # since 2026-10-15; check out the two AP repos directly
       - name: Checkout CGMES application profiles (CGMES 3.0)
         uses: actions/checkout@v4
         with:
@@ -82,7 +82,6 @@ jobs:
           path: |
             reports/shacl-*.sarif
             reports/schema-*.sarif
-            reports/closure-*.sarif
             reports/*-shacl-report.*
             reports/summary.md
 

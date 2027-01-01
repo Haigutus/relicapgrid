@@ -1,0 +1,489 @@
+@prefix mf:      <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix sht:     <http://www.w3.org/ns/shacl-test#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# The Network Code Profiles 2.5 files of Instance/ and the shapes they are validated with.
+# The structure is explained in cgmes-3.0.ttl.
+#
+# The shapes graphs are the validation sets of NC-AP (NCP/SHACL/Validation), named by their
+# owl:versionIRI: a dataset runs with the set of its profile, a model with "IGM and additional data
+# Validation", the set for data that is put together.
+#
+# Files without an entry:
+# - Instance/Jotunheim/GridSituation/cimxml: copies of the datasets in Instance/Jotunheim/NetworkCode;
+# - Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: NC-AP has no validation set for Provenance/1.0;
+# - Instance/referenceData: the headers declare no application profile.
+
+
+#### Models ####
+
+# Beside the grid of its area and the common data, a model requires the files of other areas that
+# its files refer to. The versions of Dataset_version_dependency hold the same objects as
+# Belgovia_CO.xml, so each of them is a model of its own.
+
+<#Belgovia>
+    dcterms:hasPart
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_PS.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS_FAP.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SHS.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Belgovia> ,
+        <cgmes-3.0.ttl#boundary> ,
+        <#commonData> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml> .
+
+<#Belgovia_v1_CO>
+    dcterms:hasPart
+        <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Belgovia> ,
+        <cgmes-3.0.ttl#boundary> .
+
+<#Belgovia_v2_CO>
+    dcterms:hasPart
+        <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Belgovia> ,
+        <cgmes-3.0.ttl#boundary> .
+
+<#Belgovia_v3_CO>
+    dcterms:hasPart
+        <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Belgovia> ,
+        <cgmes-3.0.ttl#boundary> .
+
+<#Belgovia_v4_CO>
+    dcterms:hasPart
+        <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Belgovia> ,
+        <cgmes-3.0.ttl#boundary> .
+
+<#Britheim>
+    dcterms:hasPart
+        <../Instance/Britheim/NetworkCode/cimxml/Britheim_AE.xml> ,
+        <../Instance/Britheim/NetworkCode/cimxml/Britheim_CO.xml> ,
+        <../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml> ,
+        <../Instance/Britheim/NetworkCode/cimxml/Britheim_SIS.xml> ,
+        <../Instance/Britheim/NetworkCode/cimxml/Britheim_SSI.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Britheim> ,
+        <cgmes-3.0.ttl#boundary> ,
+        <#commonData> .
+
+<#DC-Espheim-Svedala>
+    dcterms:hasPart
+        <../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_CO.xml> ,
+        <../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_RA.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#DC-Espheim-Svedala> ,
+        <cgmes-3.0.ttl#boundary> ,
+        <#commonData> ,
+        <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Svedala_SSH_2.xml> ,
+        <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml> ,
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml> ,
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_TP_1.xml> ,
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml> .
+
+<#Espheim>
+    dcterms:hasPart
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_AE.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_OR.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Espheim> ,
+        <cgmes-3.0.ttl#boundary> ,
+        <#commonData> .
+
+<#Galia>
+    dcterms:hasPart
+        <../Instance/Galia/NetworkCode/cimxml/Galia_AE.xml> ,
+        <../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml> ,
+        <../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml> ,
+        <../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml> ,
+        <../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Galia> ,
+        <cgmes-3.0.ttl#boundary> ,
+        <#commonData> ,
+        <../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml> ,
+        <../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SV_1.xml> ,
+        <../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml> ,
+        <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Nordheim-Galia_SSH_2.xml> ,
+        <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml> .
+
+<#Jotunheim>
+    dcterms:hasPart
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0030Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0130Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0230Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0330Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0430Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0530Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0630Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0730Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0830Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_0930Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1030Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1130Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1230Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1330Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1430Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1530Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1630Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1730Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1830Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_1930Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_2030Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_2130Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_2230Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_IAM_2330Z_IAM_.xml> ,
+        <../Instance/Jotunheim/NetworkCode/2D_SAR_1030Z_Jotunheim.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#CGM-Jotunheim> ,
+        <cgmes-3.0.ttl#boundary> ,
+        <#commonData> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml> ,
+        <../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml> ,
+        <../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml> .
+
+<#Svedala>
+    dcterms:hasPart
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_AE.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_AS.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_SIS.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_SSI.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#Svedala> ,
+        <cgmes-3.0.ttl#boundary> ,
+        <#commonData> .
+
+<#boundaryData>
+    dcterms:hasPart
+        <../Instance/boundaryData/NetworkCode/cimxml/Svedala-Belgovia_CO.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#boundary> ,
+        <#commonData> ,
+        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml> ,
+        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ,
+        <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml> .
+
+<#commonData>
+    dcterms:hasPart
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml> ;
+    dcterms:requires
+        <cgmes-3.0.ttl#boundary> .
+
+
+#### Entries ####
+
+<> a mf:Manifest ; rdfs:label "Network Code Profiles 2.5 instance files" ; mf:entries (
+
+    # Models
+    [ a sht:Validate ; rdfs:label "nc-Belgovia" ; mf:action [
+        sht:dataGraph   <#Belgovia> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Belgovia_v1_CO" ; mf:action [
+        sht:dataGraph   <#Belgovia_v1_CO> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Belgovia_v2_CO" ; mf:action [
+        sht:dataGraph   <#Belgovia_v2_CO> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Belgovia_v3_CO" ; mf:action [
+        sht:dataGraph   <#Belgovia_v3_CO> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Belgovia_v4_CO" ; mf:action [
+        sht:dataGraph   <#Belgovia_v4_CO> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Britheim" ; mf:action [
+        sht:dataGraph   <#Britheim> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+    [ a sht:Validate ; rdfs:label "nc-DC-Espheim-Svedala" ; mf:action [
+        sht:dataGraph   <#DC-Espheim-Svedala> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Espheim" ; mf:action [
+        sht:dataGraph   <#Espheim> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Galia" ; mf:action [
+        sht:dataGraph   <#Galia> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Jotunheim" ; mf:action [
+        sht:dataGraph   <#Jotunheim> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+    [ a sht:Validate ; rdfs:label "nc-Svedala" ; mf:action [
+        sht:dataGraph   <#Svedala> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+    [ a sht:Validate ; rdfs:label "nc-boundaryData" ; mf:action [
+        sht:dataGraph   <#boundaryData> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+    [ a sht:Validate ; rdfs:label "nc-commonData" ; mf:action [
+        sht:dataGraph   <#commonData> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
+
+    # Belgovia
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/AssessedElement/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/EquipmentReliability/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_PS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/PowerSchedule/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialAction/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialActionSchedule/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS_FAP.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialActionSchedule/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SHS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/SteadyStateHypothesisSchedule/1.1> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/StateInstructionSchedule/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+
+    # Britheim
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Britheim/NetworkCode/cimxml/Britheim_AE.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/AssessedElement/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Britheim/NetworkCode/cimxml/Britheim_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/EquipmentReliability/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Britheim/NetworkCode/cimxml/Britheim_SIS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/StateInstructionSchedule/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Britheim/NetworkCode/cimxml/Britheim_SSI.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/SteadyStateInstruction/2.5> ] ]
+
+    # DC-Espheim-Svedala
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_RA.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialAction/2.5> ] ]
+
+    # Espheim
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Espheim/NetworkCode/cimxml/Espheim_AE.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/AssessedElement/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/EquipmentReliability/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Espheim/NetworkCode/cimxml/Espheim_OR.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ObjectRegistry/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialAction/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialActionSchedule/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/StateInstructionSchedule/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/SteadyStateInstruction/2.5> ] ]
+
+    # Galia
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Galia/NetworkCode/cimxml/Galia_AE.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/AssessedElement/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/EquipmentReliability/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialAction/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialActionSchedule/2.4> ] ]
+
+    # Jotunheim
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0030Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0130Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0230Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0330Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0430Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0530Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0630Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0730Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0830Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_0930Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1030Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1130Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1230Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1330Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1430Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1530Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1630Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1730Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1830Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_1930Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_2030Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_2130Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_2230Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_IAM_2330Z_IAM_.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/NetworkCode/2D_SAR_1030Z_Jotunheim.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/SecurityAnalysisResult/2.5> ] ]
+
+    # Svedala
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_AE.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/AssessedElement/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_AS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/AvailabilitySchedule/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/EquipmentReliability/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialActionSchedule/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialAction/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialActionSchedule/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialActionSchedule/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/RemedialActionSchedule/2.4> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_SIS.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/StateInstructionSchedule/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Svedala/NetworkCode/cimxml/Svedala_SSI.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/SteadyStateInstruction/2.5> ] ]
+
+    # boundaryData
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/boundaryData/NetworkCode/cimxml/Svedala-Belgovia_CO.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+
+    # commonData
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/EquipmentReliability/2.5> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml> ;
+        sht:shapesGraph <https://ap-val.cim4.eu/ObjectRegistry/3.0> ] ]
+) .
