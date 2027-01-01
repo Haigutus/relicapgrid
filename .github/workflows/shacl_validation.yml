@@ -5,9 +5,9 @@ on:
   push:
     paths:
       - Instance/**
+      - buildScripts/generate_validation.py
       - buildScripts/validate_instances.py
       - validation/**
-      - tests/test_validation_manifest.py
       - .github/workflows/shacl_validation.yml
       - pyproject.toml
 
@@ -89,6 +89,6 @@ jobs:
       - name: Run summary with link to code scanning results
         run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check that every instance file has its entry in validation/
+      - name: Check that validation/ is up to date
         if: ${{ !cancelled() }}   # also when the validation stopped on a renamed file
-        run: uv run pytest tests/test_validation_manifest.py
+        run: uv run buildScripts/generate_validation.py --check

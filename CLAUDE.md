@@ -33,14 +33,14 @@ buildScripts/
   create_cgm_zip.py       # Assembles CGM import zip packages
   validate_relicap.py     # Dangling-reference / duplicate-ID / UUID checks, writes CSV reports
   validate_instances.py   # SHACL + schema validation of all instance files (CI), runs the entries of validation/
+  generate_validation.py  # Writes validation/ from the PROF descriptors and the instance headers
 
-validation/
+validation/               # DERIVED, committed — run generate_validation.py
   cgmes-3.0.ttl           # Which CGMES 3.0 files are validated with which shapes (W3C SHACL test suite manifest)
   ncp-2.5.ttl             # The same for the Network Code Profiles
 
 tests/
-  test_validation.py            # pytest suite: dangling refs, duplicate IDs, UUID format
-  test_validation_manifest.py   # every file with an application profile has its entry in validation/
+  test_validation.py   # pytest suite: dangling refs, duplicate IDs, UUID format
 
 docs/
   HeaderExample.xml          # Reference for dcat:Dataset header structure
@@ -145,19 +145,20 @@ uv run buildScripts/validate_instances.py --apl cgmes-3.0=.apl-cgmes --apl ncp-2
 # SARIF + sh:ValidationReports + summary.md written to reports/
 ```
 
-What is validated with which shapes is in `validation/cgmes-3.0.ttl` and `validation/ncp-2.5.ttl`, not in
-the code. The header of `cgmes-3.0.ttl` explains the entries:
-- **A dataset** (one file) runs with the constraints of its profile.
-- **A model** (the files of an area, `dcterms:hasPart`) runs with the constraints that need several files.
-  The files it refers to (`dcterms:requires`: boundary, common data, files of other areas) are loaded, but
-  their findings are reported only in their own model.
-- **When you add, rename or remove an instance file, or change the profile in its header, update its entries**:
-  the dataset entry and the `dcterms:hasPart` of its model. `tests/test_validation_manifest.py` fails otherwise.
-- Files without an entry are listed in `reports/summary.md`; the header of `ncp-2.5.ttl` says why.
+What is validated with which shapes is in `validation/cgmes-3.0.ttl` and `validation/ncp-2.5.ttl`. They are
+generated, but committed, so every change of what CI runs is visible in a pull request:
 
-The NC shape sets are the validation sets of NC-AP (`NCP/SHACL/Validation`, their `sh:deactivated` is honoured).
-CGMES-AP publishes none, so `cgmes-3.0.ttl` puts them together with `owl:imports`. The export schemas of
-CGMES 3.0 and NCP 2.5 come from triplets (`triplets.export_schema`).
+```bash
+uv run buildScripts/generate_validation.py   # after a change of instance files, headers or application profiles
+git add validation
+```
+
+- The shapes of a profile come from the PROF descriptors of CGMES-AP and NC-AP, the profile of a file and the
+  files it depends on from its header. What neither says is a rule at the top of `generate_validation.py`.
+- CI fails when the committed files are not up to date (`--check`).
+- **A dataset** (one file) runs with the constraints of its profile, **a model** (the files of an area) with the
+  constraints that need several files. The files a model depends on are loaded, but not reported there.
+- The export schemas of CGMES 3.0 and NCP 2.5 come from triplets (`triplets.export_schema`).
 
 Dangling-reference / duplicate-ID / UUID checks (separate, tabular):
 
