@@ -3,7 +3,7 @@
 Instance files map to shape sets via the DX-PROF descriptors of the
 application-profiles-library (prof_map.py), grouped so cross-file references
 resolve, and validated in two passes: per-dataset constraints per instance
-file (scope=), everything else on the group frame. Schema conformance is a
+file (data_scope=), everything else on the group frame. Schema conformance is a
 third, shapes-independent pass straight from the export schema. Outputs: one
 grouped SARIF per release + layer, full sh:ValidationReports per group,
 summary.md.
@@ -30,9 +30,10 @@ import pandas
 import triplets
 from triplets import cgmes_tools
 from triplets.export_schema import schemas
-from triplets.validation import compile as compile_shapes
+from triplets.validation.report import concat_violations
+from triplets.validation.shacl import compile as compile_shapes
 
-from prof_map import build_prof_map, deactivated_shapes, import_closure
+from prof_map import build_prof_map, import_closure
 
 logging.getLogger("triplets.validation").setLevel(logging.ERROR)
 
@@ -41,14 +42,22 @@ REPORTS = REPO_ROOT / "reports"
 LEVEL_ICONS = {"error": "🔴", "warning": "🟠", "note": "🔵"}
 
 # PROF + SHACL come from the AP repos the APL links as submodules: entsoe/CGMES-AP
-# (CGMES 3.0) and entsoe/NC-AP (NCP 2.5), each checked out on its own.
-# The NCP 2.5-dev export schema is vendored (buildScripts/schemas/, provenance
-# in SOURCE.json) until a triplets release ships it.
+# (CGMES 3.0) and entsoe/NC-AP (NCP 2.5), each checked out on its own;
+# the export schemas are the ones triplets bundles.
+# "ignored_references": references the schema pass does not check (attribute or
+# class names). isVersionOf names the model itself, across its versions: no file
+# defines that IRI, so every NC header would get a triplets:missing finding.
 RELEASES = {
-    "cgmes-3.0": {"apl": ".apl-cgmes", "kind": "cgmes", "rdf_map": schemas.ENTSOE_CGMES_3_0_0_552_ED1},
-    "ncp-2.5": {"apl": ".apl-ncp", "kind": "nc",
-                "rdf_map": str(REPO_ROOT / "buildScripts/schemas/ENTSOE_NC_2.5-dev_552_ED1.json")},
+    "cgmes-3.0": {"apl": ".apl-cgmes", "kind": "cgmes", "rdf_map": schemas.ENTSOE_CGMES_3_0_0_552_ED1,
+                  "ignored_references": []},
+    "ncp-2.5": {"apl": ".apl-ncp", "kind": "nc", "rdf_map": schemas.ENTSOE_NC_2_5_0_552_ED1,
+                "ignored_references": ["isVersionOf"]},
 }
+
+# SHACL runs: literals typed from every profile of the release schema; target
+# classes match the exact rdf:type (the APL shapes list the concrete classes,
+# no RDFS inference). sh:deactivated is honoured by triplets per shape set.
+SHACL_OPTIONS = {"rdf_map_scope": "*", "inheritance": False}
 
 # Cross-cutting shapes referenced by no PROF descriptor (APL gaps, CGMES one
 # filed as application-profiles-library#130). The NC one is the APL's own
@@ -101,7 +110,7 @@ class Group:
     files: list               # FileInfo loaded into the frame (incl. context)
     report_paths: set         # paths whose violations are reported
     union_shapes: list        # cross-file shapes, run on the group frame
-    dataset_shapes: dict      # instance_id -> [per-dataset shapes], run with scope=
+    dataset_shapes: dict      # instance_id -> [per-dataset shapes], run with data_scope=
     rdf_map: object
     closure_common: list = field(default_factory=list)  # NC only: AllComplex closure for the closure variant
 
@@ -168,7 +177,7 @@ def shape_split(files, prof_map, keep_boundary=False):
     """(union_shapes, dataset_shapes, unmapped) for a set of reported files.
 
     CGMES: union = every constraints shape (reference checks need the group
-    frame); dataset = the file's Simple shapes, re-run per file with scope=.
+    frame); dataset = the file's Simple shapes, re-run per file with data_scope=.
     NC 2.5: dataset = the PROF `role/validation` closure (the APL's own
     per-dataset set, cross-dataset value types deactivated); union = the same
     closure (deactivations kept) — the Complex shapes join via NC_COMMON_SHACL."""
@@ -202,7 +211,8 @@ def common_shapes(apl_dir, relative_paths, family):
 #   cgmes-<Area>         reported: the area's EQ/SSH/TP/SV  context: boundary + commonData
 #   cgmes-boundary       reported: boundary + commonData    context: none (EQBD shapes kept)
 #   cgmes-CGM-Jotunheim  reported: Jotunheim TP/SV + SSH_2  context: every TSO's EQ + boundary
-#   nc-<Area>            reported: the area's NC files      context: the area's Grid + boundary
+#   nc-<Area>            reported: the area's NC files      context: the area's Grid + boundary + commonData (Grid + NC)
+#                                                                    + the files of other areas its NC files refer to
 # Unmapped CGMES profiles hard-fail (the 4 URIs must always resolve);
 # unmapped NC profiles skip the file with a summary note.
 def build_cgmes_groups(infos, prof_map, apl_dir, rdf_map):
@@ -229,7 +239,16 @@ def build_cgmes_groups(infos, prof_map, apl_dir, rdf_map):
     return groups, []
 
 
-def build_nc_groups(infos, prof_map, apl_dir, rdf_map):
+def referenced_files(frame, infos, reported, loaded):
+    """The files with an object that the *reported* files refer to and no *loaded* file has."""
+    objects = frame[frame["KEY"] == "Type"]
+    known = objects.loc[objects["INSTANCE_ID"].isin({fi.instance_id for fi in loaded if not fi.superseded}), "ID"]
+    values = frame.loc[frame["INSTANCE_ID"].isin({fi.instance_id for fi in reported}), "VALUE"]
+    found = set(objects.loc[objects["ID"].isin(values[~values.isin(known)]), "INSTANCE_ID"])
+    return [fi for fi in infos if fi.instance_id in found and not fi.superseded]
+
+
+def build_nc_groups(frame, infos, prof_map, apl_dir, rdf_map):
     nc = [fi for fi in infos if fi.kind == "nc"]
     grid = [fi for fi in infos if fi.kind == "cgmes"]
     common = common_shapes(apl_dir, NC_COMMON_SHACL, "NCP")
@@ -243,6 +262,9 @@ def build_nc_groups(infos, prof_map, apl_dir, rdf_map):
         if not mapped:
             continue
         context = [fi for fi in grid if fi.area in (area, "boundaryData", "commonData")]
+        if area != "commonData":   # the NC common data every area references (parties, designation types)
+            context += [fi for fi in nc if fi.area == "commonData" and not fi.superseded]
+        context += referenced_files(frame, infos, mapped, mapped + context)
         groups.append(Group(f"nc-{area}", mapped + context, {fi.path for fi in mapped},
                             sorted(set(union) | set(common)), dataset, rdf_map, closure_common=common))
     return groups, skipped
@@ -269,23 +291,38 @@ def per_dataset_mask(violations, per_file_ids, count_ids):
 
 
 def finish(violations, data, group, shapes):
-    """Drop deactivated shapes → dedupe → enrich → locate → filter to the group's reported files."""
+    """Dedupe → enrich → locate → filter to the group's reported files."""
     if violations.empty:
         return violations, violations
-    # triplets 0.2.0 evaluates sh:deactivated shapes; honour the APL switch-off here
-    violations = violations[~violations["SOURCE_SHAPE"].astype(str).isin(deactivated_shapes(shapes))]
-    # rdf:about continuation duplicates a fact across files — one finding per fact
-    violations = violations.drop_duplicates(subset=["ID", "KEY", "VALUE", "VIOLATION_TYPE", "SOURCE_SHAPE"])
-    enriched = violations.shacl.enrich(data=data, shapes=sorted({str(p) for p in shapes}), rdf_map=group.rdf_map)
-    located = enriched.shacl.locate(sources=[fi.path for fi in group.files])
+    # the passes overlap (union / per file / version chain) — one finding per fact and
+    # file that states it (INSTANCE_ID)
+    violations = violations.drop_duplicates(subset=["ID", "KEY", "VALUE", "VIOLATION_TYPE", "SOURCE_SHAPE", "INSTANCE_ID"])
+    enriched = violations.validation.report.enrich(data=data, shapes=sorted({str(p) for p in shapes}),
+                                                   rdf_map=group.rdf_map, rdf_map_scope=SHACL_OPTIONS["rdf_map_scope"])
+    located = enriched.validation.report.locate(sources=[fi.path for fi in group.files])
 
+    # a missing object has no file: it belongs to the group whose reported files refer to it,
+    # not to one that only loads the file with the reference
+    own = {fi.instance_id for fi in group.files if fi.path in group.report_paths}
+    missing = located["SOURCE_URI"].isna() & (located["VIOLATION_TYPE"] == "sh:minCount") & (located["KEY"] == "Type")
+    referred = located["ID"].isin(data.loc[data["INSTANCE_ID"].isin(own), "VALUE"])
+    located = located[~missing | referred]
+
+    # a finding belongs to the group that reports its file: what the groups share
+    # (commonData, boundary) is reported once, by cgmes-boundary / nc-commonData
     reported = located[located["SOURCE_URI"].isin(group.report_paths) | located["SOURCE_URI"].isna()].copy()
-    # shape-level meta findings (e.g. triplets:invalidSparql) carry no instance
-    # line — anchor them to an in-repo path so GitHub can display the alert
+    # findings about the whole group (a count over the model, a dangling ID, a shape
+    # that did not run) have no line: each group keeps its own, anchored to an
+    # in-repo path so GitHub can display the alert
     anchor = sorted(group.report_paths)[0]
     reported.loc[reported["SOURCE_URI"].isna(), "SOURCE_LINE"] = 1
     reported.loc[reported["SOURCE_URI"].isna(), "SOURCE_URI"] = anchor
     return located, reported
+
+
+def run_shacl(data, shapes, group, data_scope=None):
+    """One SHACL run on *data*, limited to the instances in *data_scope*."""
+    return data.validation.shacl.validate(shapes, rdf_map=group.rdf_map, data_scope=data_scope, **SHACL_OPTIONS)
 
 
 def all_shapes(group):
@@ -294,7 +331,7 @@ def all_shapes(group):
 
 
 def validate_group(frame, group):
-    """Type-split passes: union for reference checks, per-file scope= for
+    """Type-split passes: union for reference checks, per-file data_scope= for
     per-dataset constraints (cardinality, closed, data-graph counts)."""
     by_id = {fi.instance_id: fi for fi in group.files}
     data = frame[frame["INSTANCE_ID"].isin(set(by_id))]
@@ -303,7 +340,7 @@ def validate_group(frame, group):
     per_file_ids = shape_ids(per_file_shapes)
     count_ids = shape_ids(p for p in per_file_shapes if p.name in PER_DATASET_SHAPE_FILES)
 
-    union = live.shacl.validate(group.union_shapes, rdf_map=group.rdf_map)
+    union = run_shacl(live, group.union_shapes, group)
     passes = []
     if len(union):
         passes.append(union[~per_dataset_mask(union, per_file_ids, count_ids)])
@@ -311,17 +348,17 @@ def validate_group(frame, group):
     for instance_id, shapes in group.dataset_shapes.items():
         if not shapes:
             continue
-        per_file = data.shacl.validate(shapes, rdf_map=group.rdf_map, scope=[instance_id])
+        per_file = run_shacl(data, shapes, group, [instance_id])
         if len(per_file):
             passes.append(per_file[per_dataset_mask(per_file, per_file_ids, count_ids)])
         if by_id[instance_id].superseded:
             # never in the union: its reference checks run here, against the grid context
             own_ids = set(data.loc[data["INSTANCE_ID"].astype(str) == instance_id, "ID"].astype(str))
-            references = data.shacl.validate(shapes, rdf_map=group.rdf_map, scope=[instance_id] + context_ids)
+            references = run_shacl(data, shapes, group, [instance_id] + context_ids)
             if len(references):
                 passes.append(references[~per_dataset_mask(references, per_file_ids, count_ids)
                                          & references["ID"].astype(str).isin(own_ids)])
-    violations = pandas.concat(passes, ignore_index=True) if passes else union
+    violations = concat_violations(passes) if passes else union
     return finish(violations, data, group, all_shapes(group))
 
 
@@ -363,44 +400,53 @@ def validate_group_closure(frame, group, relations):
             fallbacks.append(by_id[instance_id].path)
         scope = ({instance_id} | closure) if closure else set(by_id)
         own_ids = set(frame.loc[frame["INSTANCE_ID"].astype(str) == instance_id, "ID"].astype(str))
-        referencing = frame.shacl.validate(shapes, rdf_map=group.rdf_map, scope=sorted(scope))
+        referencing = run_shacl(frame, shapes, group, sorted(scope))
         if len(referencing):
             passes.append(referencing[~per_dataset_mask(referencing, per_file_ids, count_ids)
                                       & referencing["ID"].astype(str).isin(own_ids)])
-        per_file = data.shacl.validate(shapes, rdf_map=group.rdf_map, scope=[instance_id])
+        per_file = run_shacl(data, shapes, group, [instance_id])
         if len(per_file):
             passes.append(per_file[per_dataset_mask(per_file, per_file_ids, count_ids)])
     if group.closure_common:
-        union = live.shacl.validate(group.closure_common, rdf_map=group.rdf_map)
+        union = run_shacl(live, group.closure_common, group)
         if len(union):
             passes.append(union)
-    violations = pandas.concat(passes, ignore_index=True) if passes else pandas.DataFrame()
+    violations = concat_violations(passes)
     located, reported = finish(violations, data, group, all_shapes(group))
     return reported, fallbacks
 
 
 def run_schema_pass(frame, infos, config, release):
     """Schema conformance straight from the export schema, shapes-independent:
-    each instance's declared profiles run separately against its own rows."""
+    each instance runs against the profiles its header declares, on its own
+    rows. Reported as warnings — the SHACL constraints are the normative check.
+
+    Every parsed file is loaded, so references resolve; only the release's
+    own files are validated (structure + associations)."""
     files = [fi for fi in infos if fi.kind == config["kind"]]
-    data = frame[frame["INSTANCE_ID"].isin({fi.instance_id for fi in files})]
-    violations = data.shacl.validate_schema(config["rdf_map"])
+    violations = cgmes_tools.validate_by_header(frame, config["rdf_map"], data_scope=[fi.instance_id for fi in files],
+                                                associations=True, ignored_references=config["ignored_references"],
+                                                severity="Warning")
     if violations.empty:
         return None, files, violations
-    located = violations.shacl.locate(sources=[fi.path for fi in files])
-    sarif_path = located.shacl.to_sarif(path=REPORTS / f"schema-{release}.sarif")
+    # enrich names each finding's file (INSTANCE_LABEL): locate puts a finding on an ID
+    # two files share in its own file, not the first one read. Every loaded file is a
+    # source, so a referenced object in another file gets its location too.
+    enriched = violations.validation.report.enrich(data=frame, rdf_map=config["rdf_map"])
+    located = enriched.validation.report.locate(sources=[fi.path for fi in infos])
+    sarif_path = located.validation.report.to_sarif(path=REPORTS / f"schema-{release}.sarif")
     return json.loads(Path(sarif_path).read_text()), files, located
 
 
 def export_release(name, frames):
-    combined = pandas.concat([f for f in frames if not f.empty], ignore_index=True) if frames else pandas.DataFrame()
+    # concat_violations keeps the run metadata (skipped shapes -> SARIF notifications)
+    combined = concat_violations([f for f in frames if not f.empty]) if frames else pandas.DataFrame()
     if combined.empty:
         return None
+    # a broken sh:sparql is reported once per group — keep one per shape
     meta = combined["VIOLATION_TYPE"].astype(str).str.contains("invalidSparql")
-    combined = pandas.concat([combined[~meta],
-                              combined[meta].drop_duplicates(subset=["VIOLATION_TYPE", "MESSAGE", "SOURCE_SHAPE"])],
-                             ignore_index=True)
-    sarif_path = combined.shacl.to_sarif(path=REPORTS / f"{name}.sarif")
+    combined = combined[~(meta & combined.duplicated(subset=["VIOLATION_TYPE", "MESSAGE", "SOURCE_SHAPE"]))]
+    sarif_path = combined.validation.report.to_sarif(path=REPORTS / f"{name}.sarif")
     return json.loads(Path(sarif_path).read_text())
 
 
@@ -419,7 +465,8 @@ def write_summary(release_sarifs, group_stats, skipped, gaps, fixed, closure):
     lines = ["# SHACL validation — PROF-driven full sweep", ""]
     repo, branch = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF_NAME")
     if repo and branch:
-        alerts = f"https://github.com/{repo}/security/code-scanning?query=is%3Aopen+branch%3A{branch}+tool%3A%22triplets-shacl%22"
+        # no tool filter: SHACL alerts are tool triplets-shacl, schema alerts triplets-rdfs
+        alerts = f"https://github.com/{repo}/security/code-scanning?query=" + quote_plus(f"is:open branch:{branch}")
         lines += [f"**[Open the code scanning alerts of this branch →]({alerts})**", "",
                   "Full sh:ValidationReports (turtle + RDF/XML) per group are attached as the `shacl-reports` artifact.", ""]
 
@@ -468,7 +515,7 @@ def write_summary(release_sarifs, group_stats, skipped, gaps, fixed, closure):
         lines += ["", "## Profile library gaps", ""]
         lines += [f"- {gap}" for gap in sorted(set(gaps))]
     lines += ["", "Notes: per-dataset constraints (cardinality, sh:closed, data-graph counts) run per instance "
-              "file (scope=) so rdf:about continuation across a model set is not double-counted; everything "
+              "file (data_scope=) so rdf:about continuation across a model set is not double-counted; everything "
               "else runs on the group frame; superseded dataset versions never join a union frame; NC shape "
               "sets are the PROF role/validation aggregates (APL deactivations honoured) plus the AllComplex "
               "aggregate; EquipmentBoundary shapes run only on the boundary group; the cross-cutting CGMES "
@@ -514,7 +561,7 @@ def main():
         if config["kind"] == "cgmes":
             groups, more_skipped = build_cgmes_groups(infos, prof_map, apl_dir, config["rdf_map"])
         else:
-            groups, more_skipped = build_nc_groups(infos, prof_map, apl_dir, config["rdf_map"])
+            groups, more_skipped = build_nc_groups(frame, infos, prof_map, apl_dir, config["rdf_map"])
         skipped += more_skipped
 
         frames, closure_frames, fallbacks, closure_seconds = [], [], [], 0.0
@@ -527,7 +574,7 @@ def main():
             print(f"{group.name}: {len(group.report_paths)} files, {seconds:.1f}s, {severities or 'conforms'}")
             if len(located):  # full unfiltered report incl. context-file findings
                 for suffix in ("ttl", "xml"):
-                    located.shacl.to_shacl_report(
+                    located.validation.report.to_shacl_report(
                         path=REPORTS / f"{group.name}-shacl-report.{suffix}", report_source=group.name,
                         report_references=sorted({Path(p).name for p in all_shapes(group)}))
             frames.append(reported)

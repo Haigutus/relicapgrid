@@ -42,7 +42,15 @@ jobs:
         run: uv run buildScripts/validate_instances.py --apl cgmes-3.0=.apl-cgmes --apl ncp-2.5=.apl-ncp
 
       # one upload per SARIF run — code scanning does not combine
-      # multiple runs uploaded under the same category
+      # multiple runs uploaded under the same category.
+      #
+      # Tool names: shacl-* runs are tool "triplets-shacl", schema-* runs
+      # "triplets-rdfs" (triplets 0.2.0: "triplets-shacl" for both). GitHub matches
+      # the old schema alerts to the "triplets-rdfs" uploads but keeps them open
+      # after a fix, held by the last "triplets-shacl" analysis of that category
+      # and ref. Release them once per schema category and ref: upload an empty
+      # "triplets-shacl" log (runs[0] with tool.driver.name "triplets-shacl" and
+      # results []) to that category, or delete its old analyses.
       - name: Upload CGMES 3.0 SARIF to code scanning
         uses: github/codeql-action/upload-sarif@v4
         with:

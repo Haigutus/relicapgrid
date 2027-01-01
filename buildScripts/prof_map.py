@@ -32,7 +32,6 @@ ROLE_CONSTRAINTS = "role/constraints"
 ROLE_VALIDATION = "role/validation"
 SHACL_MARK = "http://www.w3.org/ns/shacl"
 OWL_IMPORTS = "http://www.w3.org/2002/07/owl#imports"
-SH_DEACTIVATED = "http://www.w3.org/ns/shacl#deactivated"
 
 
 @dataclass
@@ -84,23 +83,6 @@ def import_closure(path, apl_dir, family):
             else:
                 queue.append(resolved)
     return sorted(seen), sorted(set(missing))
-
-
-def deactivated_shapes(paths):
-    """Shape IRIs any of *paths* marks `sh:deactivated true` (the NCP 2.5
-    validation aggregates switch cross-dataset value-type checks off this way).
-    triplets 0.2.0 does not honour sh:deactivated at compile — until 0.3 the
-    caller drops findings of these shapes; delete this once it does."""
-    import rdflib
-
-    graph = rdflib.Graph()
-    for path in paths:
-        try:
-            graph.parse(str(path), format="turtle")
-        except Exception:
-            continue
-    return {str(shape) for shape, flag in graph.subject_objects(rdflib.URIRef(SH_DEACTIVATED))
-            if bool(flag.toPython())}
 
 
 def build_prof_map(apl_dir):
