@@ -1,73 +1,69 @@
+# Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result.
+#
+# The cgmes-3.0 files of Instance/ and the shapes they are validated with, in the vocabulary of the W3C SHACL
+# test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/). buildScripts/validate_instances.py
+# runs every entry:
+# - a dataset: sht:dataGraph is one file, sht:shapesGraph the constraints of its profile;
+# - a model: sht:dataGraph is a set of files that belong together, sht:shapesGraph the constraints that need
+#   all of them. The files of dcterms:hasPart are reported, those of dcterms:requires are only loaded.
+# Of the constraints of a dataset, those that count within it (cardinality, sh:closed, class counts, the
+# classes of the profile) run on the file alone, the others with the model.
+#
+# A shapes graph is the owl:versionIRI of a shape file, or an ontology below that imports such files.
+#
+# Files in no entry:
+# - Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/Activity-Collection_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/LicenseScheme_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/PropertyReference-ReferenceData.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/Test-Frame-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/Test-Model-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+# - Instance/Jotunheim/GridSituation/: copies of other files
+
 @prefix mf:      <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
 @prefix sht:     <http://www.w3.org/ns/shacl-test#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-# The CGMES 3.0 files of Instance/ and the shapes they are validated with, written with the vocabulary
-# of the W3C SHACL test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/).
-# buildScripts/validate_instances.py runs every entry. There are two kinds:
-#
-# - a dataset: sht:dataGraph is one file, sht:shapesGraph the constraints of its profile;
-# - a model: sht:dataGraph is a set of files that belong together, sht:shapesGraph the constraints
-#   that need all of them. dcterms:hasPart are the files of the model: their findings are reported.
-#   dcterms:requires are the files, or the model whose files, they refer to: loaded, not reported.
-#
-# Of the shapes of a dataset, the constraints that count within it (cardinality, sh:closed, class counts,
-# the classes of the profile) run on the file alone. The others can refer to objects in other files, so they run with the model.
-#
-# A new file needs a dataset entry and a place in the dcterms:hasPart of its model
-# (tests/test_validation_manifest.py checks both). When it refers to objects in files of another area,
-# add those files to the dcterms:requires of the model.
-#
-# A shapes graph is named by the owl:versionIRI of a shape file in CGMES-AP, or is one of the
-# ontologies below, which import such files.
-
-
-#### Shapes ####
-
-# CGMES-AP publishes no validation sets like those of NC-AP, so the sets are put together here.
-# Not used: the SolvedMAS / NotSolvedMAS, CrossProfile and InverseAssociation variants, the header shapes
-# and the string lengths of IdentifiedObject.
-
-<#equipment-rules> a owl:Ontology ;
-    rdfs:comment "EQ constraints that need more than the EQ file." ;
+<#EQ-SV-SSH-TP-model> a owl:Ontology ;
     owl:imports
+        <http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0> ,
         <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0> ,
         <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0> ,
         <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0> ,
-        <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0> .
-
-<#model-rules> a owl:Ontology ;
-    rdfs:comment "EQ, SSH, TP and SV of one modelling authority set together." ;
-    owl:imports <#equipment-rules> , <#cgm-rules> .
-
-<#cgm-rules> a owl:Ontology ;
-    rdfs:comment "SSH, TP and SV of the common grid model; its EQ files are validated in their own models." ;
-    owl:imports
+        <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0> ,
         <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0> ,
         <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0> ,
-        <http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0> ,
-        <http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0> ,
-        <http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0> ,
-        <http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0> .
+        <http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0> .
 
-<#boundary-rules> a owl:Ontology ;
-    rdfs:comment "The boundary files together with the common data." ;
+<#SV-SSH-TP-model> a owl:Ontology ;
     owl:imports
-        <#equipment-rules> ,
-        <http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/constraints/IEC61970-301/3.0> ,
-        <http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0> .
+        <http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0> .
 
-# The boundary files declare no application profile. In CGMES 3.0 a boundary is a small EQ dataset.
-<#boundary-dataset-rules> a owl:Ontology ;
-    rdfs:comment "One boundary file, or the common data." ;
+<#EQ-EQBD-model> a owl:Ontology ;
+    owl:imports
+        <http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0> ,
+        <http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/constraints/IEC61970-301/3.0> .
+
+<#EQ-EQBD> a owl:Ontology ;
     owl:imports
         <http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0> ,
         <http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0> .
-
-
-#### Models ####
 
 <#Belgovia>
     dcterms:hasPart
@@ -76,7 +72,9 @@
         <../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_TP_1.xml> ,
         <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ;
     dcterms:requires
-        <#boundary> .
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
 <#Britheim>
     dcterms:hasPart
@@ -85,7 +83,8 @@
         <../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_TP_1.xml> ,
         <../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml> ;
     dcterms:requires
-        <#boundary> .
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
 <#DC-Espheim-Svedala>
     dcterms:hasPart
@@ -94,7 +93,8 @@
         <../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_TP_1.xml> ,
         <../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml> ;
     dcterms:requires
-        <#boundary> .
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
 <#DC-Nordheim-Galia>
     dcterms:hasPart
@@ -103,7 +103,8 @@
         <../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_TP_1.xml> ,
         <../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml> ;
     dcterms:requires
-        <#boundary> .
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
 <#Espheim>
     dcterms:hasPart
@@ -112,7 +113,9 @@
         <../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_TP_1.xml> ,
         <../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml> ;
     dcterms:requires
-        <#boundary> .
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
 <#Galia>
     dcterms:hasPart
@@ -121,46 +124,12 @@
         <../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_TP_1.xml> ,
         <../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml> ;
     dcterms:requires
-        <#boundary> .
-
-<#Nordheim>
-    dcterms:hasPart
-        <../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SSH_1.xml> ,
-        <../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SV_1.xml> ,
-        <../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_TP_1.xml> ,
-        <../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml> ;
-    dcterms:requires
-        <#boundary> .
-
-<#Portheim>
-    dcterms:hasPart
-        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml> ,
-        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SSH_1.xml> ,
-        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SV_1.xml> ,
-        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_TP_1.xml> ;
-    dcterms:requires
-        <#boundary> .
-
-<#Svedala>
-    dcterms:hasPart
-        <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml> ,
-        <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SV_1.xml> ,
-        <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_TP_1.xml> ,
-        <../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml> ;
-    dcterms:requires
-        <#boundary> .
-
-<#boundary>
-    dcterms:hasPart
-        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ,
         <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
         <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml> ,
         <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml> ,
-        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
-        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
         <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
-<#CGM-Jotunheim>
+<#Jotunheim>
     dcterms:hasPart
         <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml> ,
         <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Britheim_SSH_2.xml> ,
@@ -183,47 +152,89 @@
         <../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml> ,
         <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml> ,
         <../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml> ,
-        <#boundary> .
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
+<#Nordheim>
+    dcterms:hasPart
+        <../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SSH_1.xml> ,
+        <../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SV_1.xml> ,
+        <../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_TP_1.xml> ,
+        <../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml> ;
+    dcterms:requires
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
-#### Entries ####
+<#Portheim>
+    dcterms:hasPart
+        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml> ,
+        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SSH_1.xml> ,
+        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SV_1.xml> ,
+        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_TP_1.xml> ;
+    dcterms:requires
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
-<> a mf:Manifest ; rdfs:label "CGMES 3.0 instance files" ; mf:entries (
+<#Svedala>
+    dcterms:hasPart
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml> ,
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SV_1.xml> ,
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_TP_1.xml> ,
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml> ;
+    dcterms:requires
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
 
-    # Models
+<#boundary>
+    dcterms:hasPart
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> .
+
+<> a mf:Manifest ; mf:entries (
     [ a sht:Validate ; rdfs:label "cgmes-Belgovia" ; mf:action [
         sht:dataGraph   <#Belgovia> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-Britheim" ; mf:action [
         sht:dataGraph   <#Britheim> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-DC-Espheim-Svedala" ; mf:action [
         sht:dataGraph   <#DC-Espheim-Svedala> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-DC-Nordheim-Galia" ; mf:action [
         sht:dataGraph   <#DC-Nordheim-Galia> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-Espheim" ; mf:action [
         sht:dataGraph   <#Espheim> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-Galia" ; mf:action [
         sht:dataGraph   <#Galia> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
+    [ a sht:Validate ; rdfs:label "cgmes-Jotunheim" ; mf:action [
+        sht:dataGraph   <#Jotunheim> ;
+        sht:shapesGraph <#SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-Nordheim" ; mf:action [
         sht:dataGraph   <#Nordheim> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-Portheim" ; mf:action [
         sht:dataGraph   <#Portheim> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-Svedala" ; mf:action [
         sht:dataGraph   <#Svedala> ;
-        sht:shapesGraph <#model-rules> ] ]
+        sht:shapesGraph <#EQ-SV-SSH-TP-model> ] ]
     [ a sht:Validate ; rdfs:label "cgmes-boundary" ; mf:action [
         sht:dataGraph   <#boundary> ;
-        sht:shapesGraph <#boundary-rules> ] ]
-    [ a sht:Validate ; rdfs:label "cgmes-CGM-Jotunheim" ; mf:action [
-        sht:dataGraph   <#CGM-Jotunheim> ;
-        sht:shapesGraph <#cgm-rules> ] ]
+        sht:shapesGraph <#EQ-EQBD-model> ] ]
 
     # Belgovia
     [ a sht:Validate ; mf:action [
@@ -309,6 +320,41 @@
         sht:dataGraph   <../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml> ;
         sht:shapesGraph <http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0> ] ]
 
+    # Jotunheim
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Britheim_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Espheim_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Galia_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Espheim-Svedala_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Nordheim-Galia_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Nordheim_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Svedala_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20241223T0642Z_2D_Portheim_SSH_2.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0> ] ]
+    [ a sht:Validate ; mf:action [
+        sht:dataGraph   <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml> ;
+        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0> ] ]
+
     # Nordheim
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SSH_1.xml> ;
@@ -354,58 +400,23 @@
     # boundary
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ;
-        sht:shapesGraph <#boundary-dataset-rules> ] ]
+        sht:shapesGraph <#EQ-EQBD> ] ]
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ;
-        sht:shapesGraph <#boundary-dataset-rules> ] ]
+        sht:shapesGraph <#EQ-EQBD> ] ]
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml> ;
-        sht:shapesGraph <#boundary-dataset-rules> ] ]
+        sht:shapesGraph <#EQ-EQBD> ] ]
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml> ;
-        sht:shapesGraph <#boundary-dataset-rules> ] ]
+        sht:shapesGraph <#EQ-EQBD> ] ]
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ;
-        sht:shapesGraph <#boundary-dataset-rules> ] ]
+        sht:shapesGraph <#EQ-EQBD> ] ]
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ;
-        sht:shapesGraph <#boundary-dataset-rules> ] ]
+        sht:shapesGraph <#EQ-EQBD> ] ]
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
-        sht:shapesGraph <#boundary-dataset-rules> ] ]
-
-    # CGM-Jotunheim
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Britheim_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Espheim_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Galia_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Espheim-Svedala_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Nordheim-Galia_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Nordheim_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Svedala_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/ChangeSet/cimxml/20241223T0642Z_2D_Portheim_SSH_2.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0> ] ]
-    [ a sht:Validate ; mf:action [
-        sht:dataGraph   <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml> ;
-        sht:shapesGraph <http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0> ] ]
+        sht:shapesGraph <#EQ-EQBD> ] ]
 ) .

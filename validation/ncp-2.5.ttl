@@ -1,28 +1,33 @@
+# Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result.
+#
+# The ncp-2.5 files of Instance/ and the shapes they are validated with, in the vocabulary of the W3C SHACL
+# test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/). buildScripts/validate_instances.py
+# runs every entry:
+# - a dataset: sht:dataGraph is one file, sht:shapesGraph the constraints of its profile;
+# - a model: sht:dataGraph is a set of files that belong together, sht:shapesGraph the constraints that need
+#   all of them. The files of dcterms:hasPart are reported, those of dcterms:requires are only loaded.
+# Of the constraints of a dataset, those that count within it (cardinality, sh:closed, class counts, the
+# classes of the profile) run on the file alone, the others with the model.
+#
+# A shapes graph is the owl:versionIRI of a shape file, or an ontology below that imports such files.
+#
+# Files in no entry:
+# - Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/Activity-Collection_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/LicenseScheme_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/PropertyReference-ReferenceData.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/Test-Frame-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/Test-Model-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+# - Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+# - Instance/Jotunheim/GridSituation/: copies of other files
+
 @prefix mf:      <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
 @prefix sht:     <http://www.w3.org/ns/shacl-test#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-
-# The Network Code Profiles 2.5 files of Instance/ and the shapes they are validated with.
-# The structure is explained in cgmes-3.0.ttl.
-#
-# The shapes graphs are the validation sets of NC-AP (NCP/SHACL/Validation), named by their
-# owl:versionIRI: a dataset runs with the set of its profile, a model with "IGM and additional data
-# Validation", the set for data that is put together.
-#
-# Files without an entry:
-# - Instance/Jotunheim/GridSituation/cimxml: copies of the datasets in Instance/Jotunheim/NetworkCode;
-# - Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: NC-AP has no validation set for Provenance/1.0;
-# - Instance/referenceData: the headers declare no application profile.
-
-
-#### Models ####
-
-# Besides the grid of its area and the common data, a model requires the files of other areas that
-# its files refer to. The versions of Dataset_version_dependency hold the same objects as
-# Belgovia_CO.xml, so each of them is a model of its own, with the
-# validation set of its profile.
 
 <#Belgovia>
     dcterms:hasPart
@@ -36,40 +41,86 @@
         <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SHS.xml> ,
         <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Belgovia> ,
-        <cgmes-3.0.ttl#boundary> ,
-        <#commonData> ,
+        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ,
+        <../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml> ,
         <../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
         <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml> ,
-        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml> .
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml> ,
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#Belgovia_v1_CO>
     dcterms:hasPart
         <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Belgovia> ,
-        <cgmes-3.0.ttl#boundary> .
+        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#Belgovia_v2_CO>
     dcterms:hasPart
         <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Belgovia> ,
-        <cgmes-3.0.ttl#boundary> .
+        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#Belgovia_v3_CO>
     dcterms:hasPart
         <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Belgovia> ,
-        <cgmes-3.0.ttl#boundary> .
+        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#Belgovia_v4_CO>
     dcterms:hasPart
         <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Belgovia> ,
-        <cgmes-3.0.ttl#boundary> .
+        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#Britheim>
     dcterms:hasPart
@@ -79,23 +130,35 @@
         <../Instance/Britheim/NetworkCode/cimxml/Britheim_SIS.xml> ,
         <../Instance/Britheim/NetworkCode/cimxml/Britheim_SSI.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Britheim> ,
-        <cgmes-3.0.ttl#boundary> ,
-        <#commonData> .
+        <../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#DC-Espheim-Svedala>
     dcterms:hasPart
         <../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_CO.xml> ,
         <../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_RA.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#DC-Espheim-Svedala> ,
-        <cgmes-3.0.ttl#boundary> ,
-        <#commonData> ,
+        <../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
         <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Svedala_SSH_2.xml> ,
         <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml> ,
         <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml> ,
         <../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_TP_1.xml> ,
-        <../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml> .
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml> ,
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#Espheim>
     dcterms:hasPart
@@ -108,9 +171,17 @@
         <../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml> ,
         <../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Espheim> ,
-        <cgmes-3.0.ttl#boundary> ,
-        <#commonData> .
+        <../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#Galia>
     dcterms:hasPart
@@ -120,14 +191,22 @@
         <../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml> ,
         <../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Galia> ,
-        <cgmes-3.0.ttl#boundary> ,
-        <#commonData> ,
+        <../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
         <../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml> ,
         <../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SV_1.xml> ,
         <../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml> ,
         <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Nordheim-Galia_SSH_2.xml> ,
-        <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml> .
+        <../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml> ,
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#Jotunheim>
     dcterms:hasPart
@@ -157,20 +236,38 @@
         <../Instance/Jotunheim/NetworkCode/2D_IAM_2330Z_IAM_.xml> ,
         <../Instance/Jotunheim/NetworkCode/2D_SAR_1030Z_Jotunheim.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#CGM-Jotunheim> ,
-        <cgmes-3.0.ttl#boundary> ,
-        <#commonData> ,
+        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ,
         <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml> ,
+        <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ,
         <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml> ,
         <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml> ,
+        <../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml> ,
         <../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml> ,
+        <../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml> ,
         <../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml> ,
         <../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml> ,
+        <../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml> ,
+        <../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml> ,
+        <../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml> ,
         <../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml> ,
         <../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml> ,
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml> ,
+        <../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml> ,
         <../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml> ,
         <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml> ,
-        <../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml> .
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> .
 
 <#Svedala>
     dcterms:hasPart
@@ -186,49 +283,58 @@
         <../Instance/Svedala/NetworkCode/cimxml/Svedala_SIS.xml> ,
         <../Instance/Svedala/NetworkCode/cimxml/Svedala_SSI.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#Svedala> ,
-        <cgmes-3.0.ttl#boundary> ,
-        <#commonData> .
+        <../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#boundaryData>
     dcterms:hasPart
         <../Instance/boundaryData/NetworkCode/cimxml/Svedala-Belgovia_CO.xml> ;
     dcterms:requires
-        <cgmes-3.0.ttl#boundary> ,
-        <#commonData> ,
-        <../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml> ,
         <../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml> ,
         <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml> ,
-        <../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml> .
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml> ,
+        <../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml> ,
+        <../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml> ;
+    # referred to, but not named in a header
+    dcterms:requires
+        <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml> .
 
 <#commonData>
     dcterms:hasPart
         <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml> ,
         <../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml> ;
+    # referred to, but not named in a header
     dcterms:requires
-        <cgmes-3.0.ttl#boundary> .
+        <../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml> ,
+        <../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml> .
 
-
-#### Entries ####
-
-<> a mf:Manifest ; rdfs:label "Network Code Profiles 2.5 instance files" ; mf:entries (
-
-    # Models
+<> a mf:Manifest ; mf:entries (
     [ a sht:Validate ; rdfs:label "nc-Belgovia" ; mf:action [
         sht:dataGraph   <#Belgovia> ;
         sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
     [ a sht:Validate ; rdfs:label "nc-Belgovia_v1_CO" ; mf:action [
         sht:dataGraph   <#Belgovia_v1_CO> ;
-        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
     [ a sht:Validate ; rdfs:label "nc-Belgovia_v2_CO" ; mf:action [
         sht:dataGraph   <#Belgovia_v2_CO> ;
-        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
     [ a sht:Validate ; rdfs:label "nc-Belgovia_v3_CO" ; mf:action [
         sht:dataGraph   <#Belgovia_v3_CO> ;
-        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
     [ a sht:Validate ; rdfs:label "nc-Belgovia_v4_CO" ; mf:action [
         sht:dataGraph   <#Belgovia_v4_CO> ;
-        sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+        sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
     [ a sht:Validate ; rdfs:label "nc-Britheim" ; mf:action [
         sht:dataGraph   <#Britheim> ;
         sht:shapesGraph <https://ap-val.cim4.eu/NCP/AllComplex/2.5> ] ]
@@ -282,15 +388,23 @@
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml> ;
         sht:shapesGraph <https://ap-val.cim4.eu/StateInstructionSchedule/2.5> ] ]
+
+    # Belgovia_v1_CO
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml> ;
         sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+
+    # Belgovia_v2_CO
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml> ;
         sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+
+    # Belgovia_v3_CO
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml> ;
         sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
+
+    # Belgovia_v4_CO
     [ a sht:Validate ; mf:action [
         sht:dataGraph   <../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml> ;
         sht:shapesGraph <https://ap-val.cim4.eu/Contingency/2.3> ] ]
