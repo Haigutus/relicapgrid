@@ -7,6 +7,7 @@ on:
       - Instance/**
       - buildScripts/validate_instances.py
       - validation/**
+      - tests/test_validation_manifest.py
       - .github/workflows/shacl_validation.yml
       - pyproject.toml
 
@@ -87,3 +88,6 @@ jobs:
 
       - name: Run summary with link to code scanning results
         run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check that every instance file has its entry in validation/
+        run: uv run pytest tests/test_validation_manifest.py

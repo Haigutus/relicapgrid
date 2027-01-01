@@ -88,7 +88,7 @@ def index_shapes(apl_dir):
     for path in sorted(apl_dir.glob("*/SHACL/**/*.ttl")):
         try:
             statements, _ = read_statements(path.read_bytes(), "turtle", path.as_uri(), "")
-        except ValueError as error:   # a mistake in one AP file does not stop the others
+        except ValueError as error:   # stops the run only when an entry needs the file
             print(f"::warning::{path.name} is not read: {error}")
             continue
         files[path.name] = path
@@ -109,9 +109,9 @@ def shape_files(manifest, shapes_graph, files, imports):
             queue += local
             continue
         path = files.get(iri) or files.get(iri.rpartition("/")[2])
-        if path is None:
-            print(f"::warning::no shape file for <{iri}>")
-        elif path not in found:
+        if path is None:   # going on without the shapes would close their alerts
+            raise SystemExit(f"no shape file for <{iri}>")
+        if path not in found:
             found.add(path)
             queue += imports[path]
     return sorted(found)
@@ -141,15 +141,12 @@ def read_manifest(release, apl_dir):
         action = manifest.value(entry, MF.action)
         data = manifest.value(action, SHT.dataGraph)
         shapes = shape_files(manifest, manifest.value(action, SHT.shapesGraph), files, imports)
-        parts = file_paths(manifest, data, DCTERMS.hasPart)
-        if parts:
-            models.append(Model(str(manifest.value(entry, RDFS.label)), parts,
-                                file_paths(manifest, data, DCTERMS.requires), shapes, datasets))
+        if (data, DCTERMS.hasPart, None) in manifest:
+            models.append((str(manifest.value(entry, RDFS.label)), data, shapes))
         else:
             datasets[repo_path(data)] = shapes
-    for model in models:
-        model.datasets = {path: datasets[path] for path in model.files}
-    return models
+    return [Model(name, parts := file_paths(manifest, data, DCTERMS.hasPart), file_paths(manifest, data, DCTERMS.requires),
+                  shapes, {path: datasets[path] for path in parts}) for name, data, shapes in models]
 
 
 def read_instances():
@@ -208,8 +205,8 @@ def finish(violations, data, model, rdf_map, ids):
     return located, reported
 
 
-def run_shacl(data, shapes, rdf_map, data_scope):
-    """One SHACL run on the instances in *data_scope*."""
+def run_shacl(data, shapes, rdf_map, data_scope=None):
+    """One SHACL run on *data*, or on its instances in *data_scope*."""
     return data.validation.shacl.validate(shapes, rdf_map=rdf_map, data_scope=data_scope, **SHACL_OPTIONS)
 
 
@@ -221,13 +218,12 @@ def validate_model(frame, model, rdf_map, ids):
     """Constraints that count within a dataset run on each file with the shapes of its
     dataset entry; the references of those shapes and the shapes of the model run on
     all files together."""
-    loaded = [ids[path] for path in model.files + model.context]
-    data = frame[frame["INSTANCE_ID"].isin(loaded)]
+    data = frame[frame["INSTANCE_ID"].isin([ids[path] for path in model.files + model.context])]
     dataset_shapes = {p for shapes in model.datasets.values() for p in shapes}
     dataset_ids = shape_ids(dataset_shapes)
     count_ids = shape_ids(p for p in dataset_shapes if p.name in PER_DATASET_SHAPE_FILES)
 
-    together = run_shacl(data, all_shapes(model), rdf_map, loaded)
+    together = run_shacl(data, all_shapes(model), rdf_map)
     passes = [together[~per_dataset_mask(together, dataset_ids, count_ids)]]
     for path, shapes in model.datasets.items():
         alone = run_shacl(data, shapes, rdf_map, [ids[path]])
@@ -314,7 +310,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apl", action="append", default=[], metavar="RELEASE=PATH",
                         help="APL checkout per release, e.g. cgmes-3.0=.apl-cgmes (repeatable)")
-    parser.add_argument("--only", choices=sorted(RELEASES), help="run a single release")
     args = parser.parse_args()
     for override in args.apl:
         release, _, path = override.partition("=")
@@ -334,9 +329,6 @@ def main():
         models = read_manifest(release, Path(config["apl"]).resolve())
         files = sorted({path for model in models for path in model.files})
         validated.update(files)
-        if args.only and release != args.only:
-            continue
-
         frames = []
         for model in models:
             start = time.monotonic()

@@ -19,9 +19,10 @@
 
 #### Models ####
 
-# Beside the grid of its area and the common data, a model requires the files of other areas that
+# Besides the grid of its area and the common data, a model requires the files of other areas that
 # its files refer to. The versions of Dataset_version_dependency hold the same objects as
-# Belgovia_CO.xml, so each of them is a model of its own.
+# Belgovia_CO.xml, so each of them is a model of its own, with the
+# validation set of its profile.
 
 <#Belgovia>
     dcterms:hasPart
