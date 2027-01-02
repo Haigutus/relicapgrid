@@ -24,6 +24,7 @@
     <dcterms:rights>Copyright</dcterms:rights>
     <dcterms:rightsHolder>ENTSO-E</dcterms:rightsHolder>
     <dcterms:requires rdf:resource="urn:uuid:33bd4875-01b7-4442-a5a2-dc04419143bf"/>
+    <dcterms:requires rdf:resource="urn:uuid:de6abe0a-a247-47ab-8ba1-026bca8a9b6e"/>
     <dcat:startDate>2022-06-15T22:30:00Z</dcat:startDate>
     <dcterms:title>20220615_Britheim_ER_1.0.0</dcterms:title>
     <dcat:version>1.0.0</dcat:version>
