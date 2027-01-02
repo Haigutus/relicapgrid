@@ -162,8 +162,9 @@ git add validation
   (`dcterms:requires`, `md:Model.DependentOn`).
 - CI fails when the committed files are not up to date (`--check`).
 - **A dataset** (one file) runs with the constraints of its profile, **a model** (the files of an area) with the
-  constraints that need several files. The files a model depends on are loaded, but not reported there. Every
-  constraint runs once: those of a profile that look at a referenced object, such as its class, run with the model.
+  constraints that need several files. The files a model depends on are loaded, but not reported there. An SSI file
+  and each version of a dataset is a model of its own. Every constraint runs once: those of a profile that look at a
+  referenced object, such as its class, run with the model, but only for the files of that profile.
 - The export schemas of CGMES 3.0 and NCP 2.5 come from triplets (`triplets.export_schema`).
 
 Dangling-reference / duplicate-ID / UUID checks (separate, tabular):
