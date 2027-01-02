@@ -282,7 +282,9 @@ Files in no entry:
     <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml"/>
     <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
     <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml"/>
     <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
     <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
@@ -377,7 +379,7 @@ Files in no entry:
     <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SIS.xml"/>
     <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
-    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
     <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
