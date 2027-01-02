@@ -588,7 +588,8 @@ Files in no entry:
   </rdf:Description>
 
   <!-- The entries with a label: a model and the constraints that need all its files.
-       The others: one file and the constraints of its profile. -->
+       The others: one file and the constraints of its profile. Of those, the ones that look at a referenced
+       object, such as its class, run with the model of the file. -->
   <mf:Manifest rdf:about="">
     <mf:entries rdf:parseType="Collection">
       <sht:Validate>
