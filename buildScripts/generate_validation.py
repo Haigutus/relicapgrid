@@ -43,8 +43,8 @@ EQ, EQBD = "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/3.0", "http://iec.ch/TC57
 MODEL_SHAPES = {"cgmes-3.0": "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
                 "ncp-2.5": "https://ap-val.cim4.eu/NCP/AllComplex/2.5"}
 
-# Most Network Code files are valid for every scenario, or have values for many points in time: they need the EQ
-# file. Steady State Instruction is for one scenario, and the SSH file in the folder of the EQ file defines it.
+# Most Network Code files are valid for every scenario, or give a time with each value: they need the EQ file.
+# Steady State Instruction is for one scenario, and the SSH file in the folder of the EQ file defines it.
 SSH = "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/3.0"
 SSI = "https://ap.cim4.eu/SteadyStateInstruction/2.5"
 
@@ -184,7 +184,7 @@ def find_dependencies(frame, paths, ssh_files, network_code, scenario_files):
         loaded = required_files([path], named)
         files = {first_file(having, named) for having in references[path, False] if not having & loaded}
         if path in scenario_files:
-            files |= {grid_models[file] for file in loaded | required_files(files, named) if file in grid_models} - loaded
+            files |= {grid_models[file] for file in loaded if file in grid_models} - loaded
         if files:
             missing[path] = files - required_files(files, named)
     return named, missing

@@ -279,7 +279,7 @@ def write_summary(release_sarifs, stats, without_entry, not_loaded, missing):
         lines += ["", "## Declared model dependencies that are not loaded", ""] + [f"- {line}" for line in not_loaded]
     if missing:
         lines += ["", "## Missing model dependencies", "", "A file needs these files, but its header does not lead to "
-                  "them: it refers to their objects, or it is built on the grid model they belong to.", "",
+                  "them: it refers to their objects, or the SSH file defines its scenario.", "",
                   "| needed | by |", "|---|---|"]
         for needed in sorted(set().union(*missing.values())):
             lines.append(f"| `{needed}` | {', '.join(f'`{Path(p).name}`' for p in sorted(missing) if needed in missing[p])} |")
