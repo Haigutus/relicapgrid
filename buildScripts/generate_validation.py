@@ -1,4 +1,4 @@
-"""Write validation/cgmes-3.0.ttl and validation/ncp-2.5.ttl: which instance files are validated with which shapes.
+"""Write validation/cgmes-3.0.jsonld and validation/ncp-2.5.jsonld: which instance files are validated with which shapes.
 
 - The shapes of a profile come from the PROF descriptors of CGMES-AP and NC-AP.
 - The profile of a file, and the files it depends on, come from its header.
@@ -15,6 +15,7 @@ CI runs it with --check.
 """
 import argparse
 import difflib
+import json
 import os
 from collections import defaultdict, namedtuple
 from pathlib import Path
@@ -54,35 +55,39 @@ NO_DEPENDENCY = {
 
 LABELS = {"cgmes-3.0": "cgmes", "ncp-2.5": "nc"}
 
-TEMPLATE = """\
-# Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result.
-#
-# The {release} files of Instance/ and the shapes they are validated with, in the vocabulary of the W3C SHACL
-# test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/). buildScripts/validate_instances.py
-# runs every entry:
-# - a dataset: sht:dataGraph is one file, sht:shapesGraph the constraints of its profile;
-# - a model: sht:dataGraph is a set of files that belong together, sht:shapesGraph the constraints that need
-#   all of them. dcterms:hasPart are the files in the folder of an area, they are reported. dcterms:requires are
-#   the files they depend on, they are only loaded.
-# Of the constraints of a dataset, those that count within it (cardinality, sh:closed, class counts, the
-# classes of the profile) run on the file alone, the others with the model.
-#
-# A shapes graph is the owl:versionIRI of a shape file, or an ontology below that imports such files.
-{without_entry}
-@prefix mf:      <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
-@prefix sht:     <http://www.w3.org/ns/shacl-test#> .
-@prefix owl:     <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-
-{missing}{nodes}
-<> a mf:Manifest ; mf:entries (
-{entries}) .
-"""
-
-MISSING = """\
-# Missing dependencies: the file needs these files, but its header does not lead to them.
-"""
+# The vocabulary of the W3C SHACL test suite, https://w3c.github.io/data-shapes/data-shapes-test-suite/
+IRIS = {"@type": "@id", "@container": "@set"}
+CONTEXT = {
+    "mf": "http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#",
+    "sht": "http://www.w3.org/ns/shacl-test#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "id": "@id",
+    "type": "@type",
+    "Manifest": "mf:Manifest",
+    "Validate": "sht:Validate",
+    "Ontology": "owl:Ontology",
+    "comment": "rdfs:comment",
+    "label": "rdfs:label",
+    "entries": {"@id": "mf:entries", "@container": "@list"},
+    "action": "mf:action",
+    "dataGraph": "sht:dataGraph",
+    "shapesGraph": "sht:shapesGraph",
+    "hasPart": {"@id": "dcterms:hasPart", **IRIS},
+    "requires": {"@id": "dcterms:requires", **IRIS},
+    "missingInHeader": {"@id": "dcterms:requires", **IRIS},
+    "imports": {"@id": "owl:imports", **IRIS},
+}
+COMMENT = [
+    "Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result. "
+    "buildScripts/validate_instances.py runs every entry.",
+    "An entry with a label is a model: files that belong together, and the constraints that need all of them. hasPart: "
+    "the files in the folder of an area, they are reported. requires: the files they depend on, they are only loaded.",
+    "An entry without a label is a dataset: one file and the constraints of its profile. missingInHeader: files it "
+    "needs, but its header does not lead to. They are loaded as if the header named them.",
+    "A shapesGraph is the owl:versionIRI of a shape file, or imports such files.",
+]
 
 Shapes = namedtuple("Shapes", "keyword alone together")   # of a profile: for one file, for the files of a model
 
@@ -178,49 +183,43 @@ def find_dependencies(frame, paths, ssh_files, network_code):
     return named, missing
 
 
-def statement(subject, pairs):
-    return f"{subject}\n" + " ;\n".join(f"    {key}\n        " + " ,\n        ".join(values)
-                                        for key, values in pairs if values) + " .\n"
-
-
-def entry(data, shapes, label=""):
-    return f"    [ a sht:Validate ;{label} mf:action [\n        sht:dataGraph   {data} ;\n        sht:shapesGraph {shapes} ] ]\n"
-
-
 def file_iris(paths):
-    return [f"<../{path}>" for path in sorted(paths)]
+    return [f"../{path}" for path in sorted(paths)]
 
 
-def manifest(release, profiles, shapes, dependencies):
-    """(nodes, entries): the two parts of the Turtle text of a release; *profiles*: {file: its profiles}."""
-    ontologies, models, entries, datasets = {}, [], [], []
+def entry(data, shapes, **label):
+    return {"type": "Validate", **label, "action": {"dataGraph": data, "shapesGraph": shapes}}
 
+
+def manifest_entries(release, profiles, shapes, dependencies, missing):
+    """The models of a release, then its datasets; *profiles*: {file: its profiles}."""
     def shapes_graph(used, attribute, extra=(), suffix=""):
-        """The IRI of the shape file, or of an ontology that imports the shape files of the *used* profiles."""
+        """The shape file of the *used* profiles, or an ontology that imports all of them."""
         members = sorted(set(extra).union(*(getattr(shapes[profile], attribute) for profile in used)))
         if len(members) == 1:
-            return f"<{members[0]}>"
-        name = f"<#{'-'.join(shapes[profile].keyword for profile in used)}{suffix}>"
-        ontologies[name] = statement(f"{name} a owl:Ontology ;", [("owl:imports", [f"<{iri}>" for iri in members])])
-        return name
+            return {"id": members[0]}
+        return {"id": f"#{'-'.join(shapes[profile].keyword for profile in used)}{suffix}", "type": "Ontology",
+                "imports": members}
 
-    by_model = {}
+    models, datasets, by_model = [], [], defaultdict(list)
     for path in sorted(profiles):
-        by_model.setdefault(model_name(path), []).append(path)
+        by_model[model_name(path)].append(path)
     for name, files in by_model.items():
         used = sorted({profile for path in files for profile in profiles[path]})
-        models.append(statement(f"<#{name}>", [
-            ("dcterms:hasPart", file_iris(files)),
-            ("dcterms:requires", file_iris(required_files(files, dependencies) - set(files)))]))
-        entries.append(entry(f"<#{name}>", shapes_graph(used, "together", [MODEL_SHAPES[release]], "-model"),
-                             f' rdfs:label "{LABELS[release]}-{name}" ;'))
-        datasets.append(f"\n    # {name}\n")
-        datasets += [entry(f"<../{path}>", shapes_graph(profiles[path], "alone")) for path in files]
-    return "\n".join([*ontologies.values(), *models]), "".join(entries + datasets)
+        data = {"id": f"#{name}", "hasPart": file_iris(files),
+                "requires": file_iris(required_files(files, dependencies) - set(files))}
+        models.append(entry(data, shapes_graph(used, "together", [MODEL_SHAPES[release]], "-model"),
+                            label=f"{LABELS[release]}-{name}"))
+        for path in files:
+            data = {"id": f"../{path}"}
+            if path in missing:
+                data["missingInHeader"] = file_iris(missing[path])
+            datasets.append(entry(data, shapes_graph(profiles[path], "alone")))
+    return models + datasets
 
 
 def generate():
-    """{release: Turtle text} for the files in Instance/."""
+    """{release: JSON-LD text} for the files in Instance/."""
     frame, ids = read_instances()
     ids = {path: instance_id for path, instance_id in ids.items() if not path.startswith(COPIES)}
     frame = frame[frame["INSTANCE_ID"].isin(list(ids.values()))]
@@ -239,17 +238,12 @@ def generate():
     for path, files in missing.items():
         dependencies[path] |= files
 
-    notes = "".join(f"# - {path}: no profile with shapes in its header\n"
-                    for path in sorted(set(ids).difference(*profiles.values())))
-    notes = f"#\n# Files in no entry:\n{notes}# - {COPIES}: copies of other files\n"
-    texts = {}
-    for release in RELEASES:
-        gaps = [statement(iri, [("dcterms:requires", file_iris(missing[path]))])
-                for path in sorted(missing) if path in profiles[release] for iri in file_iris([path])]
-        nodes, entries = manifest(release, profiles[release], shapes[release], dependencies)
-        texts[release] = TEMPLATE.format(release=release, without_entry=notes, nodes=nodes, entries=entries,
-                                         missing="\n".join([MISSING, *gaps, ""]) if gaps else "")
-    return texts
+    no_entry = [f"{path}: no profile with shapes in its header" for path in sorted(set(ids).difference(*profiles.values()))]
+    comment = [*COMMENT, *(f"No entry for {line}" for line in [*no_entry, f"{COPIES}: copies of other files"])]
+    return {release: json.dumps({
+        "@context": CONTEXT, "id": "", "type": "Manifest", "comment": comment,
+        "entries": manifest_entries(release, profiles[release], shapes[release], dependencies, missing),
+    }, indent=2) + "\n" for release in RELEASES}
 
 
 def main():
@@ -260,7 +254,7 @@ def main():
 
     changed = False
     for release, text in generate().items():
-        path = MANIFESTS / f"{release}.ttl"
+        path = MANIFESTS / f"{release}.jsonld"
         old = path.read_text() if path.exists() else ""
         changed |= old != text
         if check:

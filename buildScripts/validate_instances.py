@@ -1,7 +1,7 @@
 """SHACL + schema validation of the CGMES 3.0 and NCP 2.5 instance files.
 
-Which files are validated with which shapes is in validation/cgmes-3.0.ttl and
-validation/ncp-2.5.ttl, in the vocabulary of the W3C SHACL test suite. An entry
+Which files are validated with which shapes is in validation/cgmes-3.0.jsonld and
+validation/ncp-2.5.jsonld, in the vocabulary of the W3C SHACL test suite. An entry
 names a dataset (one file) or a model (several files) and its shapes graph.
 buildScripts/generate_validation.py writes them.
 
@@ -22,8 +22,7 @@ import os
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import quote_plus, urlparse
-from urllib.request import url2pathname
+from urllib.parse import quote_plus
 
 import pandas
 import rdflib
@@ -59,9 +58,7 @@ RELEASES = {
 # no RDFS inference). sh:deactivated is honoured by triplets per shape set.
 SHACL_OPTIONS = {"rdf_map_scope": "*", "inheritance": False}
 
-MF = rdflib.Namespace("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
-SHT = rdflib.Namespace("http://www.w3.org/ns/shacl-test#")
-OWL, DCTERMS, RDFS = rdflib.OWL, rdflib.DCTERMS, rdflib.RDFS
+OWL = rdflib.OWL
 
 # per-dataset semantics — evaluated on each instance file, never on the files together:
 # counting must not see other files' rdf:about continuation, and each profile's
@@ -100,16 +97,11 @@ def index_shapes(apl_dir):
     return files, imports
 
 
-def shape_files(manifest, shapes_graph, files, imports):
-    """The shape files of a shapes graph with everything it imports. An import is an
-    ontology of the manifest, an owl:versionIRI or the URL of a shape file."""
-    found, queue = set(), [str(shapes_graph)]
+def shape_files(shapes_graph, files, imports):
+    """The shape files of a shapes graph with everything they import, by owl:versionIRI or the URL of the file."""
+    found, queue = set(), list(shapes_graph.get("imports", [shapes_graph["id"]]))
     while queue:
         iri = queue.pop()
-        local = [str(o) for o in manifest.objects(rdflib.URIRef(iri), OWL.imports)]
-        if local:
-            queue += local
-            continue
         path = files.get(iri) or files.get(iri.rpartition("/")[2])
         if path is None:   # going on without the shapes would close their alerts
             raise SystemExit(f"no shape file for <{iri}>")
@@ -119,35 +111,27 @@ def shape_files(manifest, shapes_graph, files, imports):
     return sorted(found)
 
 
-def file_paths(manifest, data, relation):
-    """The files *data* names with *relation*."""
-    return sorted(repo_path(iri) for iri in manifest.objects(data, relation))
-
-
-def repo_path(iri):
-    return Path(url2pathname(urlparse(iri).path)).relative_to(REPO_ROOT).as_posix()
+def repo_paths(iris):
+    return [iri.removeprefix("../") for iri in iris]
 
 
 def read_manifest(release, apl_dir):
-    """(models, {file: files missing in its header}) of validation/<release>.ttl; every file of a model has a
-    dataset entry."""
-    manifest = rdflib.Graph().parse(MANIFESTS / f"{release}.ttl")
+    """(models, {file: files missing in its header}) of validation/<release>.jsonld."""
+    entries = json.loads((MANIFESTS / f"{release}.jsonld").read_text())["entries"]
     files, imports = index_shapes(apl_dir)
-    entries = next(manifest.objects(None, MF.entries))
-
-    models, datasets = [], {}
-    for entry in manifest.items(entries):
-        action = manifest.value(entry, MF.action)
-        data = manifest.value(action, SHT.dataGraph)
-        shapes = shape_files(manifest, manifest.value(action, SHT.shapesGraph), files, imports)
-        if (data, DCTERMS.hasPart, None) in manifest:
-            models.append((str(manifest.value(entry, RDFS.label)), data, shapes))
+    models, datasets, missing = [], {}, {}
+    for entry in entries:
+        data, shapes = entry["action"]["dataGraph"], shape_files(entry["action"]["shapesGraph"], files, imports)
+        if "hasPart" in data:
+            models.append(Model(entry["label"], repo_paths(data["hasPart"]), repo_paths(data["requires"]), shapes, {}))
         else:
-            datasets[repo_path(data)] = shapes
-    missing = {repo_path(data): file_paths(manifest, data, DCTERMS.requires)
-               for data in set(manifest.subjects(DCTERMS.requires)) - set(manifest.subjects(DCTERMS.hasPart))}
-    return [Model(name, parts := file_paths(manifest, data, DCTERMS.hasPart), file_paths(manifest, data, DCTERMS.requires),
-                  shapes, {path: datasets[path] for path in parts}) for name, data, shapes in models], missing
+            [path] = repo_paths([data["id"]])
+            datasets[path] = shapes
+            if "missingInHeader" in data:
+                missing[path] = repo_paths(data["missingInHeader"])
+    for model in models:   # every file of a model has a dataset entry
+        model.datasets = {path: datasets[path] for path in model.files}
+    return models, missing
 
 
 def read_instances():
@@ -306,7 +290,7 @@ def write_summary(release_sarifs, stats, without_entry, not_loaded, missing):
                   "| needed | by |", "|---|---|"]
         for needed in sorted(set().union(*missing.values())):
             lines.append(f"| `{needed}` | {', '.join(f'`{Path(p).name}`' for p in sorted(missing) if needed in missing[p])} |")
-    lines += ["", "Which files run with which shapes: `validation/*.ttl`. Constraints that count within a dataset "
+    lines += ["", "Which files run with which shapes: `validation/*.jsonld`. Constraints that count within a dataset "
               "(cardinality, sh:closed, class counts) run on each file alone, everything else on the files of the "
               "model and the files they depend on."]
     (REPORTS / "summary.md").write_text("\n".join(lines) + "\n")
