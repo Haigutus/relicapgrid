@@ -24,6 +24,8 @@
     <dcterms:rights>Copyright</dcterms:rights>
     <dcterms:rightsHolder>ENTSO-E</dcterms:rightsHolder>	
     <dcterms:requires rdf:resource="urn:uuid:a2c02149-a114-4b5e-9de5-74dcccd9793a"/>
+    <dcterms:requires rdf:resource="urn:uuid:9212d819-3f09-4062-aa13-82d4be4e2f4a"/>
+    <dcterms:requires rdf:resource="urn:uuid:2667b32c-d94c-4198-96a2-e9f288cc8e3d"/>
     <dcat:startDate>2022-06-15T22:30:00Z</dcat:startDate>
     <dcterms:title>20220615_Galia_CO_1.0.0</dcterms:title>
     <dcat:version>1.0.0</dcat:version>
