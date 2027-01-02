@@ -23,7 +23,7 @@ import pandas
 import rdflib
 from triplets import cgmes_tools
 
-from validate_instances import MANIFESTS, OWL, RELEASES, REPO_ROOT, read_instances
+from validate_instances import MANIFESTS, OWL, RELEASES, REPO_ROOT, index_shapes, read_instances
 
 # ---- Rules: what PROF and the headers do not say ----
 
@@ -59,14 +59,8 @@ TEMPLATE = """\
 Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result.
 
 The {release} files of Instance/ and the shapes they are validated with, in the vocabulary of the W3C SHACL
-test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/). buildScripts/validate_instances.py
-runs every entry:
-- a model, with a label: files that belong together, and the constraints that need all of them.
-  dcterms:hasPart are the files in the folder of an area, they are reported.
-  dcterms:requires are the files they depend on, they are only loaded.
-- a dataset: one file and the constraints of its profile.
-  dcterms:requires are files it needs, but its header does not lead to. They are loaded as if the header named them.
-A shapes graph is the owl:versionIRI of a shape file, or imports such files.
+test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/). First the sets of shape files and of
+instance files, then the entries that use them. buildScripts/validate_instances.py runs every entry.
 
 Files in no entry:
 {no_entry}
@@ -78,6 +72,19 @@ Files in no entry:
     xmlns:dcterms="http://purl.org/dc/terms/"
     xmlns:mf="http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#"
     xmlns:sht="http://www.w3.org/ns/shacl-test#">
+
+  <!-- Shapes: every shape file of a set, by its owl:versionIRI. -->
+{shape_sets}
+
+  <!-- Models: files that belong together. dcterms:hasPart are the files in the folder of an area, they are
+       reported. dcterms:requires are the files they depend on, they are only loaded. -->
+{file_sets}
+
+  <!-- Files that need other files, but their header does not lead to them. They are loaded as if it did. -->
+{missing}
+
+  <!-- The entries with a label: a model and the constraints that need all its files.
+       The others: one file and the constraints of its profile. -->
   <mf:Manifest rdf:about="">
     <mf:entries rdf:parseType="Collection">
 {entries}
@@ -181,52 +188,71 @@ def find_dependencies(frame, paths, ssh_files, network_code):
     return named, missing
 
 
+def all_shapes(iris, files, imports):
+    """The owl:versionIRI of these shape files and of everything they import. NC-AP imports by the URL of a file."""
+    names = {path.name: iri for iri, path in files.items()}
+    found, queue = set(), list(iris)
+    while queue:
+        iri = queue.pop()
+        iri = iri if iri in files else names[iri.rpartition("/")[2]]
+        if iri not in found:
+            found.add(iri)
+            queue += imports[iri]
+    return found
+
+
 def links(name, iris):
     return [f'<{name} rdf:resource="{iri}"/>' for iri in sorted(iris)]
 
 
-def files(name, paths):
+def file_links(name, paths):
     return links(name, [f"../{path}" for path in paths])
 
 
-def graph(name, iri, node, lines):
-    """The lines of the property *name*, with the node it names when there is more to say about it."""
-    if not lines:
-        return links(name, [iri])
-    return [f"<{name}>", f'  <{node} rdf:about="{iri}">', *(f"    {line}" for line in lines), f"  </{node}>", f"</{name}>"]
+def node(name, iri, lines):
+    return [f'<{name} rdf:about="{iri}">', *(f"  {line}" for line in lines), f"</{name}>"]
 
 
 def entry(data, shapes, label=()):
     return ["<sht:Validate>", *(f"  {line}" for line in label), '  <mf:action rdf:parseType="Resource">',
-            *(f"    {line}" for line in data + shapes), "  </mf:action>", "</sht:Validate>"]
+            f'    <sht:dataGraph rdf:resource="{data}"/>', f'    <sht:shapesGraph rdf:resource="#{shapes}"/>',
+            "  </mf:action>", "</sht:Validate>"]
 
 
-def manifest_entries(release, profiles, shapes, dependencies, missing):
-    """The lines of the models of a release, then of its datasets; *profiles*: {file: its profiles}."""
-    def shapes_graph(used, attribute, extra=(), suffix=""):
-        """The shape file of the *used* profiles, or an ontology that imports all of them."""
-        members = set(extra).union(*(getattr(shapes[profile], attribute) for profile in used))
-        if len(members) == 1:
-            return links("sht:shapesGraph", members)
-        name = f"#{'-'.join(shapes[profile].keyword for profile in used)}{suffix}"
-        return graph("sht:shapesGraph", name, "owl:Ontology", links("owl:imports", members))
+def manifest(release, profiles, shapes, dependencies, missing, no_entry):
+    """The RDF/XML text for a release; *profiles*: {file: its profiles}, *shapes*: {profile: Shapes}."""
+    index = index_shapes(Path(RELEASES[release]["apl"]).resolve())
+    shape_sets, file_sets, models, datasets, by_model = {}, [], [], [], defaultdict(list)
 
-    models, datasets, by_model = [], [], defaultdict(list)
+    def shape_set(used, attribute, name, extra=()):
+        """The name of the set with the shapes of the *used* profiles."""
+        used = [shapes[profile] for profile in used if getattr(shapes[profile], attribute)]
+        name = "-".join([*(profile.keyword for profile in used), name])
+        shape_sets[name] = all_shapes(set(extra).union(*(getattr(profile, attribute) for profile in used)), *index)
+        return name
+
     for path in sorted(profiles):
         by_model[model_name(path)].append(path)
-    for name, parts in by_model.items():
-        used = sorted({profile for path in parts for profile in profiles[path]})
-        required = required_files(parts, dependencies) - set(parts)
-        data = graph("sht:dataGraph", f"#{name}", "rdf:Description",
-                     files("dcterms:hasPart", parts) + files("dcterms:requires", required))
-        models += entry(data, shapes_graph(used, "together", [MODEL_SHAPES[release]], "-model"),
+    for name, files in by_model.items():
+        used = sorted({profile for path in files for profile in profiles[path]})
+        file_sets += node("rdf:Description", f"#{name}", file_links("dcterms:hasPart", files)
+                          + file_links("dcterms:requires", required_files(files, dependencies) - set(files)))
+        models += entry(f"#{name}", shape_set(used, "together", "model-shapes", [MODEL_SHAPES[release]]),
                         [f"<rdfs:label>{LABELS[release]}-{name}</rdfs:label>"])
         datasets.append(f"<!-- {name} -->")
-        for path in parts:
-            lines = ["<!-- missing in the header -->", *files("dcterms:requires", missing[path])] if path in missing else []
-            data = graph("sht:dataGraph", f"../{path}", "rdf:Description", lines)
-            datasets += entry(data, shapes_graph(profiles[path], "alone"))
-    return models + datasets
+        for path in files:
+            datasets += entry(f"../{path}", shape_set(profiles[path], "alone", "shapes"))
+
+    def text(lines, indent):
+        return "\n".join(f"{indent}{line}" for line in lines)
+
+    return TEMPLATE.format(
+        release=release, no_entry=text(no_entry, "- "), file_sets=text(file_sets, "  "),
+        shape_sets=text([line for name, iris in sorted(shape_sets.items())
+                         for line in node("owl:Ontology", f"#{name}", links("owl:imports", iris))], "  "),
+        missing=text([line for path in sorted(set(missing) & set(profiles))
+                      for line in node("rdf:Description", f"../{path}", file_links("dcterms:requires", missing[path]))], "  "),
+        entries=text(models + datasets, "      "))
 
 
 def generate():
@@ -249,14 +275,10 @@ def generate():
     for path, files in missing.items():
         dependencies[path] |= files
 
-    no_entry = [f"- {path}: no profile with shapes in its header"
-                for path in sorted(set(ids).difference(*profiles.values()))] + [f"- {COPIES}: copies of other files"]
-    texts = {}
-    for release in RELEASES:
-        entries = manifest_entries(release, profiles[release], shapes[release], dependencies, missing)
-        texts[release] = TEMPLATE.format(release=release, no_entry="\n".join(no_entry),
-                                         entries="\n".join(f"      {line}" for line in entries))
-    return texts
+    no_entry = [f"{path}: no profile with shapes in its header"
+                for path in sorted(set(ids).difference(*profiles.values()))] + [f"{COPIES}: copies of other files"]
+    return {release: manifest(release, profiles[release], shapes[release], dependencies, missing, no_entry)
+            for release in RELEASES}
 
 
 def main():

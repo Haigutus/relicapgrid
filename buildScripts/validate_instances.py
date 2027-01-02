@@ -2,7 +2,7 @@
 
 Which files are validated with which shapes is in validation/cgmes-3.0.rdf and
 validation/ncp-2.5.rdf, in the vocabulary of the W3C SHACL test suite. An entry
-names a dataset (one file) or a model (several files) and its shapes graph.
+names a dataset (one file) or a model (a set of files) and a set of shape files.
 buildScripts/generate_validation.py writes them.
 
 A model is validated in two passes: constraints that count within a dataset run
@@ -84,7 +84,7 @@ class Model:
 
 
 def index_shapes(apl_dir):
-    """({owl:versionIRI and file name: shape file}, {shape file: IRIs it imports}) of an AP checkout."""
+    """({owl:versionIRI: shape file}, {owl:versionIRI: IRIs the file imports}) of an AP checkout."""
     files, imports = {}, {}
     for path in sorted(apl_dir.glob("*/SHACL/**/*.ttl")):
         try:
@@ -92,38 +92,27 @@ def index_shapes(apl_dir):
         except ValueError as error:   # stops the run only when an entry needs the file
             print(f"::warning::{path.name} is not read: {error}")
             continue
-        files[path.name] = path
-        files.update(dict.fromkeys(statements.loc[statements["KEY"] == str(OWL.versionIRI), "VALUE"], path))
-        imported = statements.loc[statements["KEY"] == str(OWL.imports), "VALUE"]
-        imports[path] = imported[imported != str(rdflib.SH)].tolist()   # the SHACL vocabulary is no shape file
+        values = statements.set_index("KEY")["VALUE"]
+        imported = values[values.index == str(OWL.imports)]
+        for iri in values[values.index == str(OWL.versionIRI)]:
+            files[iri] = path
+            imports[iri] = imported[imported != str(rdflib.SH)].tolist()   # the SHACL vocabulary is no shape file
     return files, imports
-
-
-def shape_files(iris, files, imports):
-    """The shape files with these IRIs (owl:versionIRI or the URL of the file) and everything they import."""
-    found, queue = set(), list(iris)
-    while queue:
-        iri = queue.pop()
-        path = files.get(iri) or files.get(iri.rpartition("/")[2])
-        if path is None:   # going on without the shapes would close their alerts
-            raise SystemExit(f"no shape file for <{iri}>")
-        if path not in found:
-            found.add(path)
-            queue += imports[path]
-    return sorted(found)
 
 
 def read_manifest(release, apl_dir):
     """(models, {file: files missing in its header}) of validation/<release>.rdf."""
     base = "file:///"   # of the paths in the manifest: the repository
     manifest = rdflib.Graph().parse(MANIFESTS / f"{release}.rdf", publicID=f"{base}validation/{release}.rdf")
-    files, imports = index_shapes(apl_dir)
+    files, _ = index_shapes(apl_dir)
     models, datasets, missing = [], {}, {}
     for entry in manifest.items(next(manifest.objects(None, MF.entries))):
         action = manifest.value(entry, MF.action)
-        data, shapes_graph = manifest.value(action, SHT.dataGraph), manifest.value(action, SHT.shapesGraph)
-        imported = [str(iri) for iri in manifest.objects(shapes_graph, OWL.imports)]
-        shapes = shape_files(imported or [str(shapes_graph)], files, imports)
+        data, shape_set = manifest.value(action, SHT.dataGraph), manifest.value(action, SHT.shapesGraph)
+        iris = {str(iri) for iri in manifest.objects(shape_set, OWL.imports)}
+        if not iris <= set(files):   # going on without the shapes would close their alerts
+            raise SystemExit(f"no shape file for {sorted(iris - set(files))}: run buildScripts/generate_validation.py")
+        shapes = sorted(files[iri] for iri in iris)
         parts, required = (sorted(iri.removeprefix(base) for iri in manifest.objects(data, relation))
                            for relation in (DCTERMS.hasPart, DCTERMS.requires))
         if parts:
