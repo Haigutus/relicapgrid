@@ -3,7 +3,7 @@
 - The shapes of a profile come from the PROF descriptors of CGMES-AP and NC-AP.
 - The profile of a file, and the files it depends on, come from its header.
 - A file that a header should name, but does not, is found with the references in the data and with the folder. It
-  is loaded as if it was named, and listed in validation/ as a missing dependency.
+  is loaded as if it were named, and listed in validation/ as a missing dependency.
 - What none of them says is in the rules below.
 
 Run it when instance files or their headers have changed, or the application profiles, and commit
@@ -47,11 +47,10 @@ MODEL_SHAPES = {"cgmes-3.0": "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61
 # A Network Code file is built on a grid model: with the EQ file it also needs the SSH file in the same folder.
 SSH = "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/3.0"
 
-# The value is an ID in another file, but the file is not needed.
+# The value is the ID of an object in another file, but the file is not loaded for it.
 NO_DEPENDENCY = {
-    "Model.Supersedes", "previousVersion", "nextVersion", "replaces",   # another version of the dataset
-    "IdentifiedObject.mRID", "identifier",                              # the ID of the object itself, as text
-    "ConnectivityNode.TopologicalNode"}   # of a neighbour, at the boundary: a grid model is complete without it
+    "IdentifiedObject.mRID",              # of the object itself, no reference
+    "ConnectivityNode.TopologicalNode"}   # at the boundary, from the TP file of a neighbour: a second topology
 
 LABELS = {"cgmes-3.0": "cgmes", "ncp-2.5": "nc"}
 
@@ -85,7 +84,7 @@ COMMENT = [
     "An entry with a label is a model: files that belong together, and the constraints that need all of them. hasPart: "
     "the files in the folder of an area, they are reported. requires: the files they depend on, they are only loaded.",
     "An entry without a label is a dataset: one file and the constraints of its profile. missingInHeader: files it "
-    "needs, but its header does not lead to. They are loaded as if the header named them.",
+    "needs, but its header does not lead to. They are loaded as if the header named them. In RDF it is dcterms:requires of the file.",
     "A shapesGraph is the owl:versionIRI of a shape file, or imports such files.",
 ]
 
@@ -137,13 +136,14 @@ def required_files(files, dependencies):
     return found
 
 
-def first_files(files, dependencies):
-    """Of *files* that have the same object, those that do not depend on another one: EQ, not SSH."""
-    return {path for path in files if not files & required_files([path], dependencies)}
+def first_file(files, dependencies):
+    """One of *files* that have the same object, one that does not depend on another of them: EQ, not SSH."""
+    return min(path for path in files if not files & required_files([path], dependencies))
 
 
 def find_references(frame, paths):
-    """{(file, whether its header refers): {the files that have the object}, ...} for the objects of other files."""
+    """{(file, True for its header): the sets of files that have an object it refers to}. An object that the file
+    describes itself is not looked for in other files."""
     types = frame.loc[frame["KEY"] == "Type", ["INSTANCE_ID", "ID", "VALUE"]]
     headers = types[types["VALUE"].isin(["FullModel", "Dataset"])].set_index("INSTANCE_ID")["ID"]
     found = frame[~frame["KEY"].isin(NO_DEPENDENCY) & frame["VALUE"].isin(types["ID"])]
@@ -172,10 +172,10 @@ def find_dependencies(frame, paths, ssh_files, network_code):
     for path in network_code:   # the header names reference data by the IRI of the object
         for files in references[path, True]:
             if not files & named[path]:
-                named[path] |= first_files(files, named)
+                named[path].add(first_file(files, named))
     for path in paths.values():
         loaded = required_files([path], named)
-        files = {file for having in references[path, False] if not having & loaded for file in first_files(having, named)}
+        files = {first_file(having, named) for having in references[path, False] if not having & loaded}
         if path in network_code:
             files |= {grid_models[file] for file in files | named[path] if file in grid_models} - loaded
         if files:
@@ -238,8 +238,9 @@ def generate():
     for path, files in missing.items():
         dependencies[path] |= files
 
-    no_entry = [f"{path}: no profile with shapes in its header" for path in sorted(set(ids).difference(*profiles.values()))]
-    comment = [*COMMENT, *(f"No entry for {line}" for line in [*no_entry, f"{COPIES}: copies of other files"])]
+    comment = [*COMMENT, *(f"No entry for {path}: no profile with shapes in its header"
+                           for path in sorted(set(ids).difference(*profiles.values()))),
+               f"No entry for {COPIES}: copies of other files"]
     return {release: json.dumps({
         "@context": CONTEXT, "id": "", "type": "Manifest", "comment": comment,
         "entries": manifest_entries(release, profiles[release], shapes[release], dependencies, missing),
