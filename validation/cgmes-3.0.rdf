@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result.
+
+The cgmes-3.0 files of Instance/ and the shapes they are validated with, in the vocabulary of the W3C SHACL
+test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/). buildScripts/validate_instances.py
+runs every entry:
+- a model, with a label: files that belong together, and the constraints that need all of them.
+  dcterms:hasPart are the files in the folder of an area, they are reported.
+  dcterms:requires are the files they depend on, they are only loaded.
+- a dataset: one file and the constraints of its profile.
+  dcterms:requires are files it needs, but its header does not lead to. They are loaded as if the header named them.
+A shapes graph is the owl:versionIRI of a shape file, or imports such files.
+
+Files in no entry:
+- Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: no profile with shapes in its header
+- Instance/referenceData/NetworkCode/cimxml/Activity-Collection_RD.xml: no profile with shapes in its header
+- Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml: no profile with shapes in its header
+- Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml: no profile with shapes in its header
+- Instance/referenceData/NetworkCode/cimxml/LicenseScheme_RD.xml: no profile with shapes in its header
+- Instance/referenceData/NetworkCode/cimxml/PropertyReference-ReferenceData.xml: no profile with shapes in its header
+- Instance/referenceData/NetworkCode/cimxml/Test-Frame-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+- Instance/referenceData/NetworkCode/cimxml/Test-Model-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+- Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header
+- Instance/Jotunheim/GridSituation/: copies of other files
+-->
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:mf="http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#"
+    xmlns:sht="http://www.w3.org/ns/shacl-test#">
+  <mf:Manifest rdf:about="">
+    <mf:entries rdf:parseType="Collection">
+      <sht:Validate>
+        <rdfs:label>cgmes-Belgovia</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#Belgovia">
+              <dcterms:hasPart rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_TP_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-Britheim</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#Britheim">
+              <dcterms:hasPart rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_TP_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-DC-Espheim-Svedala</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#DC-Espheim-Svedala">
+              <dcterms:hasPart rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_TP_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-DC-Nordheim-Galia</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#DC-Nordheim-Galia">
+              <dcterms:hasPart rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_TP_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-Espheim</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#Espheim">
+              <dcterms:hasPart rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_TP_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-Galia</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#Galia">
+              <dcterms:hasPart rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_TP_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-Jotunheim</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#Jotunheim">
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Britheim_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Espheim_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Galia_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Espheim-Svedala_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Nordheim-Galia_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Nordheim_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Svedala_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20241223T0642Z_2D_Portheim_SSH_2.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-Nordheim</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#Nordheim">
+              <dcterms:hasPart rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_TP_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-Portheim</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#Portheim">
+              <dcterms:hasPart rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_TP_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-Svedala</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#Svedala">
+              <dcterms:hasPart rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SV_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_TP_1.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-SV-SSH-TP-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>cgmes-boundary</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="#boundary">
+              <dcterms:hasPart rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+              <dcterms:hasPart rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-EQBD-model">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/constraints/IEC61970-301/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <!-- Belgovia -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Britheim -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- DC-Espheim-Svedala -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- DC-Nordheim-Galia -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Espheim -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Galia -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Jotunheim -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Britheim_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Espheim_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Galia_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Espheim-Svedala_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Nordheim-Galia_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Nordheim_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Svedala_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/ChangeSet/cimxml/20241223T0642Z_2D_Portheim_SSH_2.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml">
+              <!-- missing in the header -->
+              <dcterms:requires rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph>
+            <rdf:Description rdf:about="../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml">
+              <!-- missing in the header -->
+              <dcterms:requires rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"/>
+            </rdf:Description>
+          </sht:dataGraph>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Nordheim -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Portheim -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Svedala -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SV_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_TP_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+          <sht:shapesGraph rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- boundary -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-EQBD">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-EQBD">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-EQBD">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-EQBD">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-EQBD">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-EQBD">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+          <sht:shapesGraph>
+            <owl:Ontology rdf:about="#EQ-EQBD">
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"/>
+              <owl:imports rdf:resource="http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"/>
+            </owl:Ontology>
+          </sht:shapesGraph>
+        </mf:action>
+      </sht:Validate>
+    </mf:entries>
+  </mf:Manifest>
+</rdf:RDF>
