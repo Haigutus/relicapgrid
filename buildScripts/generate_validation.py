@@ -188,13 +188,15 @@ def find_dependencies(frame, paths, ssh_files, network_code):
     return named, missing
 
 
-def all_shapes(iris, files, imports):
+def with_imports(iris, files, imports):
     """The owl:versionIRI of these shape files and of everything they import. NC-AP imports by the URL of a file."""
     names = {path.name: iri for iri, path in files.items()}
     found, queue = set(), list(iris)
     while queue:
         iri = queue.pop()
-        iri = iri if iri in files else names[iri.rpartition("/")[2]]
+        iri = iri if iri in files else names.get(iri.rpartition("/")[2], iri)
+        if iri not in files:
+            raise SystemExit(f"no shape file for <{iri}>")
         if iri not in found:
             found.add(iri)
             queue += imports[iri]
@@ -228,7 +230,7 @@ def manifest(release, profiles, shapes, dependencies, missing, no_entry):
         """The name of the set with the shapes of the *used* profiles."""
         used = [shapes[profile] for profile in used if getattr(shapes[profile], attribute)]
         name = "-".join([*(profile.keyword for profile in used), name])
-        shape_sets[name] = all_shapes(set(extra).union(*(getattr(profile, attribute) for profile in used)), *index)
+        shape_sets[name] = with_imports(set(extra).union(*(getattr(profile, attribute) for profile in used)), *index)
         return name
 
     for path in sorted(profiles):
