@@ -157,8 +157,8 @@ git add validation
 - The shapes of a profile come from the PROF descriptors of CGMES-AP and NC-AP, the profile of a file and the
   files it depends on from its header. What neither says is a rule at the top of `generate_validation.py`.
 - **A missing dependency** is a file that a file needs, but its header does not lead to, directly or through other
-  files: the data refers to its objects, or it is the SSH file of the grid model that a Network Code file is built
-  on. It is loaded anyway, and listed in `validation/` and in `summary.md`. Fix it in the header
+  files: the data refers to its objects, or it is the SSH file that defines the scenario of a Steady State
+  Instruction file. It is loaded anyway, and listed in `validation/` and in `summary.md`. Fix it in the header
   (`dcterms:requires`, `md:Model.DependentOn`).
 - CI fails when the committed files are not up to date (`--check`).
 - **A dataset** (one file) runs with the constraints of its profile, **a model** (the files of an area) with the

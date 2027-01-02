@@ -43,8 +43,10 @@ EQ, EQBD = "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/3.0", "http://iec.ch/TC57
 MODEL_SHAPES = {"cgmes-3.0": "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
                 "ncp-2.5": "https://ap-val.cim4.eu/NCP/AllComplex/2.5"}
 
-# A Network Code file is built on a grid model: with the EQ file it also needs the SSH file in the same folder.
+# Most Network Code files are valid for every scenario, or have values for many points in time: they need the EQ
+# file. Steady State Instruction is for one scenario, and the SSH file in the folder of the EQ file defines it.
 SSH = "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/3.0"
+SSI = "https://ap.cim4.eu/SteadyStateInstruction/2.5"
 
 # The value is the ID of an object in another file, but the file is not loaded for it.
 NO_DEPENDENCY = {
@@ -165,7 +167,7 @@ def find_references(frame, paths):
     return references
 
 
-def find_dependencies(frame, paths, ssh_files, network_code):
+def find_dependencies(frame, paths, ssh_files, network_code, scenario_files):
     """({file: files its header names}, {file: files it needs, but its header does not lead to})."""
     named, missing = defaultdict(set), {}
     relations = cgmes_tools.get_model_relations(frame).dropna(subset=["INSTANCE_ID_TO"])
@@ -181,8 +183,8 @@ def find_dependencies(frame, paths, ssh_files, network_code):
     for path in paths.values():
         loaded = required_files([path], named)
         files = {first_file(having, named) for having in references[path, False] if not having & loaded}
-        if path in network_code:
-            files |= {grid_models[file] for file in files | named[path] if file in grid_models} - loaded
+        if path in scenario_files:
+            files |= {grid_models[file] for file in loaded | required_files(files, named) if file in grid_models} - loaded
         if files:
             missing[path] = files - required_files(files, named)
     return named, missing
@@ -273,7 +275,8 @@ def generate():
     profiles["cgmes-3.0"].update({path: [EQ, EQBD] for path in ids if path.startswith(BOUNDARY)})
 
     ssh_files = [path for path, names in profiles["cgmes-3.0"].items() if SSH in names]
-    dependencies, missing = find_dependencies(frame, paths, ssh_files, profiles["ncp-2.5"])
+    ssi_files = [path for path, names in profiles["ncp-2.5"].items() if SSI in names]
+    dependencies, missing = find_dependencies(frame, paths, ssh_files, profiles["ncp-2.5"], ssi_files)
     for path, files in missing.items():
         dependencies[path] |= files
 
