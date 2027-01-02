@@ -145,9 +145,9 @@ uv run buildScripts/validate_instances.py --apl cgmes-3.0=.apl-cgmes --apl ncp-2
 # SARIF + sh:ValidationReports + summary.md written to reports/
 ```
 
-What is validated with which shapes is in `validation/cgmes-3.0.rdf` and `validation/ncp-2.5.rdf`. They list every
-instance file and every shape file, in sets that the entries refer to. They are generated, but committed, so every
-change of what CI runs is visible in a pull request:
+What is validated with which shapes is in `validation/cgmes-3.0.rdf` and `validation/ncp-2.5.rdf`. They list
+every instance file and every shape file that runs. They are generated, but committed, so every change of what CI runs
+is visible in a pull request:
 
 ```bash
 uv run buildScripts/generate_validation.py   # after a change of instance files, headers or application profiles
