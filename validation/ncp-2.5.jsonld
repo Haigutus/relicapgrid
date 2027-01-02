@@ -45,7 +45,7 @@
   "comment": [
     "Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result. buildScripts/validate_instances.py runs every entry.",
     "An entry with a label is a model: files that belong together, and the constraints that need all of them. hasPart: the files in the folder of an area, they are reported. requires: the files they depend on, they are only loaded.",
-    "An entry without a label is a dataset: one file and the constraints of its profile. missingInHeader: files it needs, but its header does not lead to. They are loaded as if the header named them.",
+    "An entry without a label is a dataset: one file and the constraints of its profile. missingInHeader: files it needs, but its header does not lead to. They are loaded as if the header named them. In RDF it is dcterms:requires of the file.",
     "A shapesGraph is the owl:versionIRI of a shape file, or imports such files.",
     "No entry for Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: no profile with shapes in its header",
     "No entry for Instance/referenceData/NetworkCode/cimxml/Activity-Collection_RD.xml: no profile with shapes in its header",
@@ -88,7 +88,6 @@
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml",
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml",
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml",
             "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml",
             "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml",
@@ -398,7 +397,6 @@
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml",
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml",
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml",
             "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml",
             "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml",
@@ -589,7 +587,6 @@
           "id": "../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS_FAP.xml",
           "missingInHeader": [
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },
@@ -869,8 +866,7 @@
         "dataGraph": {
           "id": "../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml",
           "missingInHeader": [
-            "../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml",
-            "../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml"
+            "../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"
           ]
         },
         "shapesGraph": {
@@ -993,7 +989,6 @@
           "id": "../Instance/Jotunheim/NetworkCode/2D_IAM_0230Z_IAM_.xml",
           "missingInHeader": [
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },
@@ -1023,7 +1018,6 @@
           "id": "../Instance/Jotunheim/NetworkCode/2D_IAM_0430Z_IAM_.xml",
           "missingInHeader": [
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },
@@ -1040,7 +1034,6 @@
           "missingInHeader": [
             "../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml",
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },
@@ -1070,7 +1063,6 @@
           "id": "../Instance/Jotunheim/NetworkCode/2D_IAM_0730Z_IAM_.xml",
           "missingInHeader": [
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },
@@ -1131,7 +1123,6 @@
           "id": "../Instance/Jotunheim/NetworkCode/2D_IAM_1130Z_IAM_.xml",
           "missingInHeader": [
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },
@@ -1220,7 +1211,6 @@
           "id": "../Instance/Jotunheim/NetworkCode/2D_IAM_1730Z_IAM_.xml",
           "missingInHeader": [
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },
@@ -1383,7 +1373,6 @@
           "id": "../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml",
           "missingInHeader": [
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },
@@ -1441,7 +1430,6 @@
           "id": "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml",
           "missingInHeader": [
             "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml",
-            "../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml",
             "../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"
           ]
         },

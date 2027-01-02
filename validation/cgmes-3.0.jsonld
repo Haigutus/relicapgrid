@@ -45,7 +45,7 @@
   "comment": [
     "Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result. buildScripts/validate_instances.py runs every entry.",
     "An entry with a label is a model: files that belong together, and the constraints that need all of them. hasPart: the files in the folder of an area, they are reported. requires: the files they depend on, they are only loaded.",
-    "An entry without a label is a dataset: one file and the constraints of its profile. missingInHeader: files it needs, but its header does not lead to. They are loaded as if the header named them.",
+    "An entry without a label is a dataset: one file and the constraints of its profile. missingInHeader: files it needs, but its header does not lead to. They are loaded as if the header named them. In RDF it is dcterms:requires of the file.",
     "A shapesGraph is the owl:versionIRI of a shape file, or imports such files.",
     "No entry for Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: no profile with shapes in its header",
     "No entry for Instance/referenceData/NetworkCode/cimxml/Activity-Collection_RD.xml: no profile with shapes in its header",
