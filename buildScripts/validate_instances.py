@@ -1,7 +1,7 @@
 """SHACL + schema validation of the CGMES 3.0 and NCP 2.5 instance files.
 
-Which files are validated with which shapes is in validation/cgmes-3.0.jsonld and
-validation/ncp-2.5.jsonld, in the vocabulary of the W3C SHACL test suite. An entry
+Which files are validated with which shapes is in validation/cgmes-3.0.rdf and
+validation/ncp-2.5.rdf, in the vocabulary of the W3C SHACL test suite. An entry
 names a dataset (one file) or a model (several files) and its shapes graph.
 buildScripts/generate_validation.py writes them.
 
@@ -58,7 +58,9 @@ RELEASES = {
 # no RDFS inference). sh:deactivated is honoured by triplets per shape set.
 SHACL_OPTIONS = {"rdf_map_scope": "*", "inheritance": False}
 
-OWL = rdflib.OWL
+MF = rdflib.Namespace("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
+SHT = rdflib.Namespace("http://www.w3.org/ns/shacl-test#")
+OWL, DCTERMS, RDFS = rdflib.OWL, rdflib.DCTERMS, rdflib.RDFS
 
 # per-dataset semantics — evaluated on each instance file, never on the files together:
 # counting must not see other files' rdf:about continuation, and each profile's
@@ -97,9 +99,9 @@ def index_shapes(apl_dir):
     return files, imports
 
 
-def shape_files(shapes_graph, files, imports):
-    """The shape files of a shapes graph with everything they import, by owl:versionIRI or the URL of the file."""
-    found, queue = set(), list(shapes_graph.get("imports", [shapes_graph["id"]]))
+def shape_files(iris, files, imports):
+    """The shape files with these IRIs (owl:versionIRI or the URL of the file) and everything they import."""
+    found, queue = set(), list(iris)
     while queue:
         iri = queue.pop()
         path = files.get(iri) or files.get(iri.rpartition("/")[2])
@@ -111,24 +113,26 @@ def shape_files(shapes_graph, files, imports):
     return sorted(found)
 
 
-def repo_paths(iris):
-    return [iri.removeprefix("../") for iri in iris]
-
-
 def read_manifest(release, apl_dir):
-    """(models, {file: files missing in its header}) of validation/<release>.jsonld."""
-    entries = json.loads((MANIFESTS / f"{release}.jsonld").read_text())["entries"]
+    """(models, {file: files missing in its header}) of validation/<release>.rdf."""
+    base = "file:///"   # of the paths in the manifest: the repository
+    manifest = rdflib.Graph().parse(MANIFESTS / f"{release}.rdf", publicID=f"{base}validation/{release}.rdf")
     files, imports = index_shapes(apl_dir)
     models, datasets, missing = [], {}, {}
-    for entry in entries:
-        data, shapes = entry["action"]["dataGraph"], shape_files(entry["action"]["shapesGraph"], files, imports)
-        if "hasPart" in data:
-            models.append(Model(entry["label"], repo_paths(data["hasPart"]), repo_paths(data["requires"]), shapes, {}))
+    for entry in manifest.items(next(manifest.objects(None, MF.entries))):
+        action = manifest.value(entry, MF.action)
+        data, shapes_graph = manifest.value(action, SHT.dataGraph), manifest.value(action, SHT.shapesGraph)
+        imported = [str(iri) for iri in manifest.objects(shapes_graph, OWL.imports)]
+        shapes = shape_files(imported or [str(shapes_graph)], files, imports)
+        parts, required = (sorted(iri.removeprefix(base) for iri in manifest.objects(data, relation))
+                           for relation in (DCTERMS.hasPart, DCTERMS.requires))
+        if parts:
+            models.append(Model(str(manifest.value(entry, RDFS.label)), parts, required, shapes, {}))
         else:
-            [path] = repo_paths([data["id"]])
+            path = data.removeprefix(base)
             datasets[path] = shapes
-            if "missingInHeader" in data:
-                missing[path] = repo_paths(data["missingInHeader"])
+            if required:
+                missing[path] = required
     for model in models:   # every file of a model has a dataset entry
         model.datasets = {path: datasets[path] for path in model.files}
     return models, missing
@@ -290,7 +294,7 @@ def write_summary(release_sarifs, stats, without_entry, not_loaded, missing):
                   "| needed | by |", "|---|---|"]
         for needed in sorted(set().union(*missing.values())):
             lines.append(f"| `{needed}` | {', '.join(f'`{Path(p).name}`' for p in sorted(missing) if needed in missing[p])} |")
-    lines += ["", "Which files run with which shapes: `validation/*.jsonld`. Constraints that count within a dataset "
+    lines += ["", "Which files run with which shapes: `validation/*.rdf`. Constraints that count within a dataset "
               "(cardinality, sh:closed, class counts) run on each file alone, everything else on the files of the "
               "model and the files they depend on."]
     (REPORTS / "summary.md").write_text("\n".join(lines) + "\n")
