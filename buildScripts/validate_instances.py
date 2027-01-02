@@ -184,15 +184,14 @@ def all_shapes(model):
 def validate_model(frame, model, rdf_map, ids):
     """Every shape on the data it needs: see split_shapes."""
     data = frame[frame["INSTANCE_ID"].isin([ids[path] for path in model.files + model.context])]
-    references = {ids[path]: split_shapes(shapes)[0] for path, shapes in model.datasets.items()}
-    others = {shape for shapes in model.datasets.values() for shape in split_shapes(shapes)[1]}
+    split = {ids[path]: split_shapes(shapes) for path, shapes in model.datasets.items()}
+    references, others = (set().union(*shapes) for shapes in zip(*split.values()))
     together = run_shacl(data, all_shapes(model), others, rdf_map)
-    # the shapes of a profile are for the objects in the files of that profile
+    # the shapes of a profile are for the objects in the files of that profile, not for those only in a loaded file
     files = data[data["ID"].isin(together["ID"])].groupby("ID", observed=True)["INSTANCE_ID"].unique()
-    profile_shapes = set().union(*references.values())
-    together = together[[shape not in profile_shapes or any(shape in references.get(file, ()) for file in files[ID])
+    together = together[[shape not in references or any(shape in split[file][0] for file in files[ID] if file in split)
                          for ID, shape in zip(together["ID"], together["SOURCE_SHAPE"])]]
-    alone = [run_shacl(data, shapes, profile_shapes, rdf_map, [ids[path]]) for path, shapes in model.datasets.items()]
+    alone = [run_shacl(data, shapes, references, rdf_map, [ids[path]]) for path, shapes in model.datasets.items()]
     return finish(concat_violations([together, *alone]), data, model, rdf_map, ids)
 
 
