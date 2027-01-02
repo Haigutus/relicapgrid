@@ -5,12 +5,12 @@ validation/ncp-2.5.rdf, in the vocabulary of the W3C SHACL test suite. An entry
 names a dataset (one file) or a model (a set of files) and a set of shape files.
 buildScripts/generate_validation.py writes them.
 
-A model is validated in two passes: constraints that count within a dataset run
-on each file alone (data_scope=), everything else on the files of the model and
-the files they depend on. Schema conformance is a third pass, straight from the
-export schema. Outputs in reports/: one grouped SARIF per release and layer, the
-full sh:ValidationReport of each model, summary.md. The summary also lists the
-dependencies that are missing in the headers.
+Every shape runs once. Those of a dataset run on the file alone, except the ones
+that look at a referenced object: they run with the shapes of the model, on its
+files and the files they depend on. Schema conformance is a separate pass,
+straight from the export schema. Outputs in reports/: one grouped SARIF per
+release and layer, the full sh:ValidationReport of each model, summary.md. The
+summary also lists the dependencies that are missing in the headers.
 
 Run:
     uv run buildScripts/validate_instances.py --apl cgmes-3.0=.apl-cgmes --apl ncp-2.5=.apl-ncp
@@ -61,16 +61,6 @@ SHACL_OPTIONS = {"rdf_map_scope": "*", "inheritance": False}
 MF = rdflib.Namespace("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
 SHT = rdflib.Namespace("http://www.w3.org/ns/shacl-test#")
 OWL, DCTERMS, RDFS = rdflib.OWL, rdflib.DCTERMS, rdflib.RDFS
-
-# per-dataset semantics — evaluated on each instance file, never on the files together:
-# counting must not see other files' rdf:about continuation, and each profile's
-# sh:closed AllowedProperties list only applies to datasets of THAT profile
-# (e.g. ssi:OrdinaryContingency-AllowedProperties allows 2 properties; run over
-# a frame with CO data it would reject every legitimate Contingency property).
-# Shapes that count "in the data graph" (ClassCount, PrefixDeclaration) are
-# per-dataset by construction — identified by shape id, see shape_ids.
-PER_DATASET = ("sh:minCount", "sh:maxCount", "sh:closed")
-PER_DATASET_SHAPE_FILES = {"NC-AP-Con-ClassCount-Complex-SHACL.ttl", "NC-AP-Con-PrefixDeclaration-Complex-SHACL.ttl"}
 
 
 @dataclass
@@ -135,24 +125,16 @@ def read_instances():
     return frame, dict(zip(labels["VALUE"], labels["INSTANCE_ID"]))
 
 
-def shape_ids(shapes):
-    """Shape ids declared by *shapes* (compile is cached — the same files are
-    compiled for validation anyway)."""
-    shapes = sorted({str(p) for p in shapes})
-    return set(compile_shapes(shapes).ir["shape_id"]) if shapes else set()
+def split_shapes(shapes):
+    """(IDs of the shapes that look at a referenced object, IDs of the others).
 
-
-def per_dataset_mask(violations, per_file_ids, count_ids):
-    """Findings of the files on their own: a per-dataset constraint type, a
-    data-graph counting shape, or a class-membership check (AllowedClasses:
-    sh:in on rdf:type — "this class is not part of the profile" is about the
-    dataset, not the model) — but only from shapes of the dataset entries;
-    a counting constraint of a model shape (e.g. the dangling-reference checks of
-    Common-Complex) stays with the files together."""
-    rerun = violations["SOURCE_SHAPE"].isin(per_file_ids)
-    class_membership = (violations["VIOLATION_TYPE"] == "sh:in") & (violations["KEY"].str.lower() == "type")
-    return rerun & (violations["VIOLATION_TYPE"].isin(PER_DATASET) | violations["SOURCE_SHAPE"].isin(count_ids)
-                    | class_membership)
+    A referenced object can be in another file: the class of a target (sh:class, or a path to its rdf:type) and
+    the objects that refer to one (sh:inversePath) are known only when the files it depends on are loaded.
+    The others are about the rows of one file: counted over several files, rows of another file would hide a
+    missing property or exceed the maximum, and sh:closed would reject the properties of other profiles."""
+    rules = compile_shapes(shapes).ir   # steps: the path goes on to another object
+    references = set(rules.loc[rules["steps"].map(len).gt(0) | (rules["component"] == "sh:class"), "shape_id"])
+    return references, set(rules["shape_id"]) - references
 
 
 def finish(violations, data, model, rdf_map, ids):
@@ -183,30 +165,25 @@ def finish(violations, data, model, rdf_map, ids):
     return located, reported
 
 
-def run_shacl(data, shapes, rdf_map, data_scope=None):
-    """One SHACL run on *data*, or on its instances in *data_scope*."""
-    return data.validation.shacl.validate(shapes, rdf_map=rdf_map, data_scope=data_scope, **SHACL_OPTIONS)
+def run_shacl(data, shapes, left_out, rdf_map, data_scope=None):
+    """One SHACL run on *data*, or on its instances in *data_scope*, without the shapes *left_out* (IDs) and those
+    that the shape files switch off (sh:deactivated)."""
+    compiled = compile_shapes(shapes)
+    return data.validation.shacl.validate(compiled, rdf_map=rdf_map, data_scope=data_scope,
+                                          deactivated_shapes=compiled.deactivated | left_out, **SHACL_OPTIONS)
 
 
 def all_shapes(model):
-    return sorted({str(p) for shapes in (model.shapes, *model.datasets.values()) for p in shapes})
+    return sorted({path for shapes in (model.shapes, *model.datasets.values()) for path in shapes})
 
 
 def validate_model(frame, model, rdf_map, ids):
-    """Constraints that count within a dataset run on each file with the shapes of its
-    dataset entry; the references of those shapes and the shapes of the model run on
-    all files together."""
+    """Every shape on the data it needs: see split_shapes."""
     data = frame[frame["INSTANCE_ID"].isin([ids[path] for path in model.files + model.context])]
-    dataset_shapes = {p for shapes in model.datasets.values() for p in shapes}
-    dataset_ids = shape_ids(dataset_shapes)
-    count_ids = shape_ids(p for p in dataset_shapes if p.name in PER_DATASET_SHAPE_FILES)
-
-    together = run_shacl(data, all_shapes(model), rdf_map)
-    passes = [together[~per_dataset_mask(together, dataset_ids, count_ids)]]
-    for path, shapes in model.datasets.items():
-        alone = run_shacl(data, shapes, rdf_map, [ids[path]])
-        passes.append(alone[per_dataset_mask(alone, dataset_ids, count_ids)])
-    return finish(concat_violations(passes), data, model, rdf_map, ids)
+    references, others = split_shapes(sorted({path for shapes in model.datasets.values() for path in shapes}))
+    runs = [run_shacl(data, all_shapes(model), others, rdf_map)]
+    runs += [run_shacl(data, shapes, references, rdf_map, [ids[path]]) for path, shapes in model.datasets.items()]
+    return finish(concat_violations(runs), data, model, rdf_map, ids)
 
 
 def run_schema_pass(frame, files, config, release, ids):
