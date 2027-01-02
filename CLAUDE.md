@@ -36,8 +36,8 @@ buildScripts/
   generate_validation.py  # Writes validation/ from the PROF descriptors and the instance headers
 
 validation/               # DERIVED, committed — run generate_validation.py
-  cgmes-3.0.ttl           # Which CGMES 3.0 files are validated with which shapes (W3C SHACL test suite manifest)
-  ncp-2.5.ttl             # The same for the Network Code Profiles
+  cgmes-3.0.jsonld        # Which CGMES 3.0 files are validated with which shapes (W3C SHACL test suite manifest)
+  ncp-2.5.jsonld          # The same for the Network Code Profiles
 
 tests/
   test_validation.py   # pytest suite: dangling refs, duplicate IDs, UUID format
@@ -145,7 +145,7 @@ uv run buildScripts/validate_instances.py --apl cgmes-3.0=.apl-cgmes --apl ncp-2
 # SARIF + sh:ValidationReports + summary.md written to reports/
 ```
 
-What is validated with which shapes is in `validation/cgmes-3.0.ttl` and `validation/ncp-2.5.ttl`. They are
+What is validated with which shapes is in `validation/cgmes-3.0.jsonld` and `validation/ncp-2.5.jsonld`. They are
 generated, but committed, so every change of what CI runs is visible in a pull request:
 
 ```bash
