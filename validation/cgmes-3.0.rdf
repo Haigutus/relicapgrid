@@ -191,12 +191,7 @@ Files in no entry:
   </rdf:Description>
 
   <!-- Files that need other files, but their header does not lead to them. They are loaded as if it did. -->
-  <rdf:Description rdf:about="../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml">
-    <dcterms:requires rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml">
-    <dcterms:requires rdf:resource="../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"/>
-  </rdf:Description>
+
 
   <!-- The entries with a label: a model and the constraints that need all its files.
        The others: one file and the constraints of its profile. -->
