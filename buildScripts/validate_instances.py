@@ -7,9 +7,10 @@ buildScripts/generate_validation.py writes them.
 
 A model is validated in two passes: constraints that count within a dataset run
 on each file alone (data_scope=), everything else on the files of the model and
-the files they refer to. Schema conformance is a third pass, straight from the
+the files they depend on. Schema conformance is a third pass, straight from the
 export schema. Outputs in reports/: one grouped SARIF per release and layer, the
-full sh:ValidationReport of each model, summary.md.
+full sh:ValidationReport of each model, summary.md. The summary also lists the
+dependencies that are missing in the headers.
 
 Run:
     uv run buildScripts/validate_instances.py --apl cgmes-3.0=.apl-cgmes --apl ncp-2.5=.apl-ncp
@@ -128,7 +129,8 @@ def repo_path(iri):
 
 
 def read_manifest(release, apl_dir):
-    """The models of validation/<release>.ttl; every file of a model has a dataset entry."""
+    """(models, {file: files missing in its header}) of validation/<release>.ttl; every file of a model has a
+    dataset entry."""
     manifest = rdflib.Graph().parse(MANIFESTS / f"{release}.ttl")
     files, imports = index_shapes(apl_dir)
     entries = next(manifest.objects(None, MF.entries))
@@ -142,8 +144,10 @@ def read_manifest(release, apl_dir):
             models.append((str(manifest.value(entry, RDFS.label)), data, shapes))
         else:
             datasets[repo_path(data)] = shapes
+    missing = {repo_path(data): file_paths(manifest, data, DCTERMS.requires)
+               for data in set(manifest.subjects(DCTERMS.requires)) - set(manifest.subjects(DCTERMS.hasPart))}
     return [Model(name, parts := file_paths(manifest, data, DCTERMS.hasPart), file_paths(manifest, data, DCTERMS.requires),
-                  shapes, {path: datasets[path] for path in parts}) for name, data, shapes in models]
+                  shapes, {path: datasets[path] for path in parts}) for name, data, shapes in models], missing
 
 
 def read_instances():
@@ -266,7 +270,7 @@ def rule_url(repo, branch, rule_id):
     return f"https://github.com/{repo}/security/code-scanning?query={query}"
 
 
-def write_summary(release_sarifs, stats, without_entry, not_loaded):
+def write_summary(release_sarifs, stats, without_entry, not_loaded, missing):
     lines = ["# SHACL + schema validation", ""]
     repo, branch = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF_NAME")
     if repo and branch:
@@ -296,9 +300,15 @@ def write_summary(release_sarifs, stats, without_entry, not_loaded):
         lines += ["", "## Files without an entry in validation/", ""] + [f"- `{path}`" for path in without_entry]
     if not_loaded:
         lines += ["", "## Declared model dependencies that are not loaded", ""] + [f"- {line}" for line in not_loaded]
+    if missing:
+        lines += ["", "## Missing model dependencies", "", "A file needs these files, but its header does not lead to "
+                  "them: it refers to their objects, or it is built on the grid model they belong to.", "",
+                  "| needed | by |", "|---|---|"]
+        for needed in sorted(set().union(*missing.values())):
+            lines.append(f"| `{needed}` | {', '.join(f'`{Path(p).name}`' for p in sorted(missing) if needed in missing[p])} |")
     lines += ["", "Which files run with which shapes: `validation/*.ttl`. Constraints that count within a dataset "
               "(cardinality, sh:closed, class counts) run on each file alone, everything else on the files of the "
-              "model and the files they refer to."]
+              "model and the files they depend on."]
     (REPORTS / "summary.md").write_text("\n".join(lines) + "\n")
 
 
@@ -317,13 +327,15 @@ def main():
     frame, ids = read_instances()
     print(f"parsed {len(frame):,} triples from {len(ids)} files")
     relations = cgmes_tools.get_model_relations(frame)
-    missing = relations[relations["INSTANCE_ID_TO"].isna()]
-    not_loaded = [f"{row.ID_FROM} -[{row.KEY}]-> {row.ID_TO}" for row in missing.itertuples()]
-    print(f"model dependencies: {len(relations)} declared, {len(missing)} not loaded")
+    unresolved = relations[relations["INSTANCE_ID_TO"].isna()]
+    not_loaded = [f"{row.ID_FROM} -[{row.KEY}]-> {row.ID_TO}" for row in unresolved.itertuples()]
+    print(f"model dependencies: {len(relations)} declared, {len(unresolved)} not loaded")
 
-    stats, release_sarifs, validated = [], {}, set()
+    stats, release_sarifs, validated, missing = [], {}, set(), {}
     for release, config in RELEASES.items():
-        models = read_manifest(release, Path(config["apl"]).resolve())
+        models, gaps = read_manifest(release, Path(config["apl"]).resolve())
+        missing.update(gaps)
+        print(f"{release}: {len(gaps)} files with a dependency missing in the header")
         files = sorted({path for model in models for path in model.files})
         validated.update(files)
         frames = []
@@ -350,7 +362,7 @@ def main():
             stats.append((f"schema-{release}", len(files), severities, time.monotonic() - start))
             print(f"schema-{release}: {len(files)} files, {time.monotonic() - start:.1f}s, {severities}")
 
-    write_summary(release_sarifs, stats, sorted(set(ids) - validated), not_loaded)
+    write_summary(release_sarifs, stats, sorted(set(ids) - validated), not_loaded, missing)
     for key, sarif in release_sarifs.items():
         if sarif:
             name = key if key.startswith("schema-") else f"shacl-{key}"

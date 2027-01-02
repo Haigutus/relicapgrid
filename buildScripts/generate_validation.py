@@ -2,7 +2,9 @@
 
 - The shapes of a profile come from the PROF descriptors of CGMES-AP and NC-AP.
 - The profile of a file, and the files it depends on, come from its header.
-- What neither of them says is in the rules below.
+- A file that a header should name, but does not, is found with the references in the data and with the folder. It
+  is loaded as if it was named, and listed in validation/ as a missing dependency.
+- What none of them says is in the rules below.
 
 Run it when instance files or their headers have changed, or the application profiles, and commit
 the result. It reads .apl-cgmes and .apl-ncp: update them first, CI uses the current main of both.
@@ -14,9 +16,10 @@ CI runs it with --check.
 import argparse
 import difflib
 import os
-from collections import namedtuple
+from collections import defaultdict, namedtuple
 from pathlib import Path
 
+import pandas
 import rdflib
 from triplets import cgmes_tools
 
@@ -40,9 +43,14 @@ EQ, EQBD = "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/3.0", "http://iec.ch/TC57
 MODEL_SHAPES = {"cgmes-3.0": "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
                 "ncp-2.5": "https://ap-val.cim4.eu/NCP/AllComplex/2.5"}
 
-# The headers of these files do not name every file with objects they refer to. Those files are added.
-# In CGMES 3.0 only TP files miss some, and no constraint needs them.
-INCOMPLETE_HEADERS = {"ncp-2.5"}
+# A Network Code file is built on a grid model: with the EQ file it also needs the SSH file in the same folder.
+SSH = "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/3.0"
+
+# The value is an ID in another file, but the file is not needed.
+NO_DEPENDENCY = {
+    "Model.Supersedes", "previousVersion", "nextVersion", "replaces",   # another version of the dataset
+    "IdentifiedObject.mRID", "identifier",                              # the ID of the object itself, as text
+    "ConnectivityNode.TopologicalNode"}   # of a neighbour, at the boundary: a grid model is complete without it
 
 LABELS = {"cgmes-3.0": "cgmes", "ncp-2.5": "nc"}
 
@@ -54,7 +62,8 @@ TEMPLATE = """\
 # runs every entry:
 # - a dataset: sht:dataGraph is one file, sht:shapesGraph the constraints of its profile;
 # - a model: sht:dataGraph is a set of files that belong together, sht:shapesGraph the constraints that need
-#   all of them. The files of dcterms:hasPart are reported, those of dcterms:requires are only loaded.
+#   all of them. dcterms:hasPart are the files in the folder of an area, they are reported. dcterms:requires are
+#   the files they depend on, they are only loaded.
 # Of the constraints of a dataset, those that count within it (cardinality, sh:closed, class counts, the
 # classes of the profile) run on the file alone, the others with the model.
 #
@@ -66,9 +75,13 @@ TEMPLATE = """\
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-{nodes}
+{missing}{nodes}
 <> a mf:Manifest ; mf:entries (
 {entries}) .
+"""
+
+MISSING = """\
+# Missing dependencies: the file needs these files, but its header does not lead to them.
 """
 
 Shapes = namedtuple("Shapes", "keyword alone together")   # of a profile: for one file, for the files of a model
@@ -116,16 +129,53 @@ def required_files(files, dependencies):
         new = dependencies.get(queue.pop(), set()) - found
         found |= new
         queue += new
-    return found - set(files)
+    return found
 
 
-def referred_files(frame, ids, loaded, files):
-    """The files with an object that *files* refer to and no *loaded* file has, without older versions."""
-    types = frame[frame["KEY"] == "Type"]
-    known = types.loc[types["INSTANCE_ID"].isin([ids[path] for path in loaded]), "ID"]
-    values = frame.loc[frame["INSTANCE_ID"].isin([ids[path] for path in files]), "VALUE"]
-    found = set(types.loc[types["ID"].isin(values[~values.isin(known)]), "INSTANCE_ID"])
-    return {path for path in ids if ids[path] in found and VERSIONS not in path}
+def first_files(files, dependencies):
+    """Of *files* that have the same object, those that do not depend on another one: EQ, not SSH."""
+    return {path for path in files if not files & required_files([path], dependencies)}
+
+
+def find_references(frame, paths):
+    """{(file, whether its header refers): {the files that have the object}, ...} for the objects of other files."""
+    types = frame.loc[frame["KEY"] == "Type", ["INSTANCE_ID", "ID", "VALUE"]]
+    headers = types[types["VALUE"].isin(["FullModel", "Dataset"])].set_index("INSTANCE_ID")["ID"]
+    found = frame[~frame["KEY"].isin(NO_DEPENDENCY) & frame["VALUE"].isin(types["ID"])]
+    found = found.assign(HEADER=found["ID"] == found["INSTANCE_ID"].map(headers))
+    found = found[["INSTANCE_ID", "VALUE", "HEADER"]].drop_duplicates()
+    own = pandas.MultiIndex.from_frame(types[["INSTANCE_ID", "ID"]])
+    found = found[~pandas.MultiIndex.from_frame(found[["INSTANCE_ID", "VALUE"]]).isin(own)]
+    found = found.merge(types[["INSTANCE_ID", "ID"]], left_on="VALUE", right_on="ID", suffixes=("", "_TO"))
+    found["FILE"] = found["INSTANCE_ID_TO"].map(paths)
+    found = found[~found["FILE"].str.contains(VERSIONS)]
+    references = defaultdict(set)
+    for (instance_id, header, _), files in found.groupby(["INSTANCE_ID", "HEADER", "VALUE"], observed=True)["FILE"]:
+        references[paths[instance_id], header].add(frozenset(files))
+    return references
+
+
+def find_dependencies(frame, paths, ssh_files, network_code):
+    """({file: files its header names}, {file: files it needs, but its header does not lead to})."""
+    named, missing = defaultdict(set), {}
+    relations = cgmes_tools.get_model_relations(frame).dropna(subset=["INSTANCE_ID_TO"])
+    for source, target in zip(relations["INSTANCE_ID_FROM"].map(paths), relations["INSTANCE_ID_TO"].map(paths)):
+        named[source].add(target)
+    grid_models = {file: path for path in ssh_files for file in named[path] if Path(file).parent == Path(path).parent}
+
+    references = find_references(frame, paths)
+    for path in network_code:   # the header names reference data by the IRI of the object
+        for files in references[path, True]:
+            if not files & named[path]:
+                named[path] |= first_files(files, named)
+    for path in paths.values():
+        loaded = required_files([path], named)
+        files = {file for having in references[path, False] if not having & loaded for file in first_files(having, named)}
+        if path in network_code:
+            files |= {grid_models[file] for file in files | named[path] if file in grid_models} - loaded
+        if files:
+            missing[path] = files - required_files(files, named)
+    return named, missing
 
 
 def statement(subject, pairs):
@@ -141,7 +191,7 @@ def file_iris(paths):
     return [f"<../{path}>" for path in sorted(paths)]
 
 
-def manifest(release, profiles, shapes, dependencies, frame, ids):
+def manifest(release, profiles, shapes, dependencies):
     """(nodes, entries): the two parts of the Turtle text of a release; *profiles*: {file: its profiles}."""
     ontologies, models, entries, datasets = {}, [], [], []
 
@@ -159,12 +209,9 @@ def manifest(release, profiles, shapes, dependencies, frame, ids):
         by_model.setdefault(model_name(path), []).append(path)
     for name, files in by_model.items():
         used = sorted({profile for path in files for profile in profiles[path]})
-        required = required_files(files, dependencies)
-        referred = referred_files(frame, ids, required | set(files), files) if release in INCOMPLETE_HEADERS else ()
         models.append(statement(f"<#{name}>", [
             ("dcterms:hasPart", file_iris(files)),
-            ("dcterms:requires", file_iris(required)),
-            ("# referred to, but not named in a header\n    dcterms:requires", file_iris(referred))]))
+            ("dcterms:requires", file_iris(required_files(files, dependencies) - set(files)))]))
         entries.append(entry(f"<#{name}>", shapes_graph(used, "together", [MODEL_SHAPES[release]], "-model"),
                              f' rdfs:label "{LABELS[release]}-{name}" ;'))
         datasets.append(f"\n    # {name}\n")
@@ -178,25 +225,31 @@ def generate():
     ids = {path: instance_id for path, instance_id in ids.items() if not path.startswith(COPIES)}
     frame = frame[frame["INSTANCE_ID"].isin(list(ids.values()))]
     paths = {instance_id: path for path, instance_id in ids.items()}
-    relations = cgmes_tools.get_model_relations(frame).dropna(subset=["INSTANCE_ID_TO"])
-    dependencies = {}
-    for source, target in zip(relations["INSTANCE_ID_FROM"].map(paths), relations["INSTANCE_ID_TO"].map(paths)):
-        dependencies.setdefault(source, set()).add(target)
-    headers = cgmes_tools.get_loaded_profiles(frame)
+    declared = cgmes_tools.get_loaded_profiles(frame)
 
-    parts, without_entry = {}, set(ids)
+    shapes, profiles = {}, {}
     for release, config in RELEASES.items():
-        shapes = profile_shapes(Path(config["apl"]).resolve())
-        declared = headers[headers["VALUE"].isin(shapes)]
-        profiles = {path: sorted(set(names)) for path, names in declared.groupby("label", observed=True)["VALUE"]}
-        if EQ in shapes:
-            profiles.update({path: [EQ, EQBD] for path in ids if path.startswith(BOUNDARY)})
-        parts[release] = manifest(release, profiles, shapes, dependencies, frame, ids)
-        without_entry -= set(profiles)
-    notes = "".join(f"# - {path}: no profile with shapes in its header\n" for path in sorted(without_entry))
+        shapes[release] = profile_shapes(Path(config["apl"]).resolve())
+        known = declared[declared["VALUE"].isin(shapes[release])]
+        profiles[release] = {path: sorted(set(names)) for path, names in known.groupby("label", observed=True)["VALUE"]}
+    profiles["cgmes-3.0"].update({path: [EQ, EQBD] for path in ids if path.startswith(BOUNDARY)})
+
+    ssh_files = [path for path, names in profiles["cgmes-3.0"].items() if SSH in names]
+    dependencies, missing = find_dependencies(frame, paths, ssh_files, profiles["ncp-2.5"])
+    for path, files in missing.items():
+        dependencies[path] |= files
+
+    notes = "".join(f"# - {path}: no profile with shapes in its header\n"
+                    for path in sorted(set(ids).difference(*profiles.values())))
     notes = f"#\n# Files in no entry:\n{notes}# - {COPIES}: copies of other files\n"
-    return {release: TEMPLATE.format(release=release, nodes=nodes, entries=entries, without_entry=notes)
-            for release, (nodes, entries) in parts.items()}
+    texts = {}
+    for release in RELEASES:
+        gaps = [statement(iri, [("dcterms:requires", file_iris(missing[path]))])
+                for path in sorted(missing) if path in profiles[release] for iri in file_iris([path])]
+        nodes, entries = manifest(release, profiles[release], shapes[release], dependencies)
+        texts[release] = TEMPLATE.format(release=release, without_entry=notes, nodes=nodes, entries=entries,
+                                         missing="\n".join([MISSING, *gaps, ""]) if gaps else "")
+    return texts
 
 
 def main():
