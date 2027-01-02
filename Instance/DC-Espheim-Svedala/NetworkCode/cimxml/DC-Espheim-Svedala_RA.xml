@@ -21,8 +21,6 @@ xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
     <prov:references rdf:resource="urn:uuid:105893e4-668b-4b00-a351-0e436b53cbc9"/>
     <dcterms:requires rdf:resource="urn:uuid:105893e4-668b-4b00-a351-0e436b53cbc9"/>
     <dcterms:requires rdf:resource="urn:uuid:bea45848-a05d-496b-9ab2-f42c6714183e"/>
-    <dcterms:requires rdf:resource="urn:uuid:1bda19cf-8528-44be-bc94-6c4ca46bfeb4"/>
-    <dcterms:requires rdf:resource="urn:uuid:5102429b-f699-482b-97b4-214c8b06dc7c"/>
     <dcat:startDate>2025-06-19T14:00:00Z</dcat:startDate>
     <dcat:keyword>RA</dcat:keyword>
     <dcat:version>1</dcat:version>

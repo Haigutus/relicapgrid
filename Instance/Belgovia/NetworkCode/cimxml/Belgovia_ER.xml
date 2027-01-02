@@ -25,7 +25,6 @@
     <dcterms:rightsHolder>ENTSO-E</dcterms:rightsHolder>	
     <dcterms:requires rdf:resource="urn:uuid:15c8a8ad-08d5-4b59-8417-db80e273bd1a"/>
     <dcterms:requires rdf:resource="urn:uuid:2667b32c-d94c-4198-96a2-e9f288cc8e3d"/>
-    <dcterms:requires rdf:resource="urn:uuid:fe534bf5-0160-43eb-9b1a-da77b7818665"/>
     <dcat:startDate>2022-06-15T22:30:00Z</dcat:startDate>
     <dcterms:title>20220615_Belgovia_ER_1.0.0</dcterms:title>
     <dcat:version>1.0.0</dcat:version>

@@ -25,6 +25,7 @@
     <dcterms:rightsHolder>ENTSO-E</dcterms:rightsHolder>	
     <dcterms:requires rdf:resource="urn:uuid:e3453a3c-8639-4648-a662-d6c15f512965"/>
     <dcterms:requires rdf:resource="urn:uuid:2149e514-b933-4d45-94e1-1129bd7baf12"/>
+    <dcterms:requires rdf:resource="urn:uuid:17a58fba-a783-427f-99f5-e464a80c3ec3"/>
     <dcat:startDate>2022-06-15T23:30:00Z</dcat:startDate>
     <dcterms:title>20220615_Espheim_SSI_1.0.0</dcterms:title>
     <dcat:version>1.0.0</dcat:version>
