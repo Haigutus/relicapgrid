@@ -227,9 +227,19 @@ Files in no entry:
     <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_CO.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SIS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Britheim_SSI">
     <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SSI.xml"/>
     <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml"/>
     <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
     <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
     <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
@@ -258,14 +268,25 @@ Files in no entry:
     <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml"/>
-    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml"/>
-    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
     <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
     <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
     <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
     <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Espheim_SSI">
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
     <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
     <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
     <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
@@ -353,13 +374,53 @@ Files in no entry:
     <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
-    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml"/>
     <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SIS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Svedala_RAS_Jotunheim_agreed">
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Svedala_RAS_Jotunheim_proposed">
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Svedala_SSI">
     <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SSI.xml"/>
     <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
     <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
     <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
     <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
@@ -438,6 +499,13 @@ Files in no entry:
         </mf:action>
       </sht:Validate>
       <sht:Validate>
+        <rdfs:label>nc-Britheim_SSI</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="#Britheim_SSI"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
         <rdfs:label>nc-DC-Espheim-Svedala</rdfs:label>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="#DC-Espheim-Svedala"/>
@@ -448,6 +516,13 @@ Files in no entry:
         <rdfs:label>nc-Espheim</rdfs:label>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="#Espheim"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>nc-Espheim_SSI</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="#Espheim_SSI"/>
           <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
@@ -469,6 +544,27 @@ Files in no entry:
         <rdfs:label>nc-Svedala</rdfs:label>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="#Svedala"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>nc-Svedala_RAS_Jotunheim_agreed</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="#Svedala_RAS_Jotunheim_agreed"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>nc-Svedala_RAS_Jotunheim_proposed</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="#Svedala_RAS_Jotunheim_proposed"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
+        </mf:action>
+      </sht:Validate>
+      <sht:Validate>
+        <rdfs:label>nc-Svedala_SSI</rdfs:label>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="#Svedala_SSI"/>
           <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
@@ -594,6 +690,7 @@ Files in no entry:
           <sht:shapesGraph rdf:resource="#SIS-shapes"/>
         </mf:action>
       </sht:Validate>
+      <!-- Britheim_SSI -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SSI.xml"/>
@@ -656,6 +753,7 @@ Files in no entry:
           <sht:shapesGraph rdf:resource="#SIS-shapes"/>
         </mf:action>
       </sht:Validate>
+      <!-- Espheim_SSI -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml"/>
@@ -883,18 +981,6 @@ Files in no entry:
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
-        </mf:action>
-      </sht:Validate>
-      <sht:Validate>
-        <mf:action rdf:parseType="Resource">
-          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml"/>
-          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
-        </mf:action>
-      </sht:Validate>
-      <sht:Validate>
-        <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml"/>
           <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
@@ -905,6 +991,21 @@ Files in no entry:
           <sht:shapesGraph rdf:resource="#SIS-shapes"/>
         </mf:action>
       </sht:Validate>
+      <!-- Svedala_RAS_Jotunheim_agreed -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Svedala_RAS_Jotunheim_proposed -->
+      <sht:Validate>
+        <mf:action rdf:parseType="Resource">
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
+        </mf:action>
+      </sht:Validate>
+      <!-- Svedala_SSI -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SSI.xml"/>

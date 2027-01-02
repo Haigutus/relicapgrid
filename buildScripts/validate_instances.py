@@ -132,8 +132,10 @@ def split_shapes(shapes):
     the objects that refer to one (sh:inversePath) are known only when the files it depends on are loaded.
     The others are about the rows of one file: counted over several files, rows of another file would hide a
     missing property or exceed the maximum, and sh:closed would reject the properties of other profiles."""
-    rules = compile_shapes(shapes).ir   # steps: the path goes on to another object
-    references = set(rules.loc[rules["steps"].map(len).gt(0) | (rules["component"] == "sh:class"), "shape_id"])
+    rules = compile_shapes(shapes).ir
+    # steps: the path goes on to another object. A path that starts with the class counts the objects of a class.
+    follows = rules["steps"].map(len).gt(0) & (rules["path"] != "Type") | (rules["component"] == "sh:class")
+    references = set(rules.loc[follows, "shape_id"])
     return references, set(rules["shape_id"]) - references
 
 
@@ -146,11 +148,13 @@ def finish(violations, data, model, rdf_map, ids):
     enriched = violations.validation.report.enrich(data=data, shapes=all_shapes(model), rdf_map=rdf_map,
                                                    rdf_map_scope=SHACL_OPTIONS["rdf_map_scope"])
     located = enriched.validation.report.locate(sources=model.files + model.context)
+    own = {ids[path]: path for path in model.files}
+    # a count over a file has no object: the finding belongs to the file that was counted
+    located["SOURCE_URI"] = located["SOURCE_URI"].fillna(located["INSTANCE_ID"].map(own))
 
     # a missing object has no file: the finding belongs to the file of the model that refers to
     # it, and is left out when only a loaded file does
     missing = located["SOURCE_URI"].isna() & (located["VIOLATION_TYPE"] == "sh:minCount") & (located["KEY"] == "Type")
-    own = {ids[path]: path for path in model.files}
     refers = data[data["INSTANCE_ID"].isin(list(own)) & data["VALUE"].isin(located.loc[missing, "ID"])]
     located.loc[missing, "SOURCE_URI"] = located.loc[missing, "ID"].map(
         dict(zip(refers["VALUE"], refers["INSTANCE_ID"].map(own))))
@@ -180,10 +184,16 @@ def all_shapes(model):
 def validate_model(frame, model, rdf_map, ids):
     """Every shape on the data it needs: see split_shapes."""
     data = frame[frame["INSTANCE_ID"].isin([ids[path] for path in model.files + model.context])]
-    references, others = split_shapes(sorted({path for shapes in model.datasets.values() for path in shapes}))
-    runs = [run_shacl(data, all_shapes(model), others, rdf_map)]
-    runs += [run_shacl(data, shapes, references, rdf_map, [ids[path]]) for path, shapes in model.datasets.items()]
-    return finish(concat_violations(runs), data, model, rdf_map, ids)
+    references = {ids[path]: split_shapes(shapes)[0] for path, shapes in model.datasets.items()}
+    others = {shape for shapes in model.datasets.values() for shape in split_shapes(shapes)[1]}
+    together = run_shacl(data, all_shapes(model), others, rdf_map)
+    # the shapes of a profile are for the objects in the files of that profile
+    files = data[data["ID"].isin(together["ID"])].groupby("ID", observed=True)["INSTANCE_ID"].unique()
+    profile_shapes = set().union(*references.values())
+    together = together[[shape not in profile_shapes or any(shape in references.get(file, ()) for file in files[ID])
+                         for ID, shape in zip(together["ID"], together["SOURCE_SHAPE"])]]
+    alone = [run_shacl(data, shapes, profile_shapes, rdf_map, [ids[path]]) for path, shapes in model.datasets.items()]
+    return finish(concat_violations([together, *alone]), data, model, rdf_map, ids)
 
 
 def run_schema_pass(frame, files, config, release, ids):
@@ -260,9 +270,9 @@ def write_summary(release_sarifs, stats, without_entry, not_loaded, missing):
                   "| needed | by |", "|---|---|"]
         for needed in sorted(set().union(*missing.values())):
             lines.append(f"| `{needed}` | {', '.join(f'`{Path(p).name}`' for p in sorted(missing) if needed in missing[p])} |")
-    lines += ["", "Which files run with which shapes: `validation/*.rdf`. Constraints that count within a dataset "
-              "(cardinality, sh:closed, class counts) run on each file alone, everything else on the files of the "
-              "model and the files they depend on."]
+    lines += ["", "Which files run with which shapes: `validation/*.rdf`. The constraints of a profile run on each "
+              "file alone. Those that look at a referenced object, and the constraints for several files, run on the "
+              "files of the model and the files they depend on."]
     (REPORTS / "summary.md").write_text("\n".join(lines) + "\n")
 
 
@@ -300,7 +310,7 @@ def main():
             severities = reported["SEVERITY"].value_counts().to_dict() if len(reported) else {}
             stats.append((model.name, len(model.files), severities, seconds))
             print(f"{model.name}: {len(model.files)} files, {seconds:.1f}s, {severities or 'conforms'}")
-            if len(located):  # full unfiltered report incl. context-file findings
+            if len(located):  # with what the shapes of the model find in the files it depends on
                 for suffix in ("ttl", "xml"):
                     located.validation.report.to_shacl_report(
                         path=REPORTS / f"{model.name}-shacl-report.{suffix}", report_source=model.name,

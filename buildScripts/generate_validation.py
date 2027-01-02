@@ -33,6 +33,10 @@ COPIES = "Instance/Jotunheim/GridSituation/"
 # Other versions of a dataset, with the same objects: each is a model of its own.
 VERSIONS = "/Dataset_version_dependency/"
 
+# The schedule as proposed and as agreed: two files with the same objects, but another status. Each is a model of its
+# own too, but other files refer to their objects.
+SCHEDULES = "/Svedala_RAS_Jotunheim_"
+
 # The boundary files and the common data of the grid are one model. The boundary files declare no profile, the
 # common data EQ: in CGMES 3.0 a boundary is a small EQ dataset. The boundary shapes are for these files only,
 # although the PROF descriptor of EQ names them too.
@@ -43,8 +47,13 @@ EQ, EQBD = "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/3.0", "http://iec.ch/TC57
 MODEL_SHAPES = {"cgmes-3.0": "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
                 "ncp-2.5": "https://ap-val.cim4.eu/NCP/AllComplex/2.5"}
 
+# "Complex" shapes of CGMES-AP that count the objects of one file: all files of a model together would have too many
+# regions, and the substation of a boundary file would hide that an EQ file has only one.
+FILE_SHAPES = {"http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0"}
+
 # Most Network Code files are valid for every scenario, or give a time with each value: they need the EQ file.
-# Steady State Instruction is for one scenario, and the SSH file in the folder of the EQ file defines it.
+# Steady State Instruction is for one scenario, and the SSH file in the folder of the EQ file defines it. Such a file is
+# a model of its own: the shapes of the other profiles are for the objects as the EQ file describes them.
 SSH = "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/3.0"
 SSI = "https://ap.cim4.eu/SteadyStateInstruction/2.5"
 
@@ -103,8 +112,9 @@ def profile_shapes(apl_dir):
     """{profile: Shapes} from the PROF descriptors, where a shape file is named by its owl:versionIRI.
 
     NC-AP has a validation set for each profile, a shape file that imports the others. CGMES-AP has none: there
-    the "Simple" constraints are for one file and the rest for the files of a model. What it lists with the role
-    validation are variants (solved or not solved models, cross-profile, inverse associations), not used here."""
+    the "Simple" constraints and FILE_SHAPES are for one file and the rest for the files of a model. What it lists
+    with the role validation are variants (solved or not solved models, cross-profile, inverse associations), not
+    used here."""
     prof = rdflib.Graph()
     for path in sorted(apl_dir.glob("*/PROF/*.rdf")):
         prof.parse(path)
@@ -120,7 +130,7 @@ def profile_shapes(apl_dir):
             if role == "validation" and "-Validation-" in name:
                 sets.add(str(resource))
             elif role == "constraints":
-                (simple if "-Simple-" in name else together).add(str(resource))
+                (simple if "-Simple-" in name or str(resource) in FILE_SHAPES else together).add(str(resource))
         shapes[str(prof.value(profile, OWL.versionIRI))] = Shapes(
             str(prof.value(profile, rdflib.DCAT.keyword)), *((sets, set()) if sets else (simple, together)))
     if EQ in shapes:
@@ -128,10 +138,11 @@ def profile_shapes(apl_dir):
     return shapes
 
 
-def model_name(path):
+def model_name(path, profiles):
     if path.startswith(BOUNDARY):
         return "boundary"
-    return Path(path).stem if VERSIONS in path else Path(path).parts[1]
+    separate = VERSIONS in path or SCHEDULES in path or SSI in profiles
+    return Path(path).stem if separate else Path(path).parts[1]
 
 
 def required_files(files, dependencies):
@@ -237,7 +248,7 @@ def manifest(release, profiles, shapes, dependencies, missing, no_entry):
         return name
 
     for path in sorted(profiles):
-        by_model[model_name(path)].append(path)
+        by_model[model_name(path, profiles[path])].append(path)
     for name, files in by_model.items():
         used = sorted({profile for path in files for profile in profiles[path]})
         file_sets += node("rdf:Description", f"#{name}", file_links("dcterms:hasPart", files)
