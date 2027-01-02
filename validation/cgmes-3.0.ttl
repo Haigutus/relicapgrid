@@ -5,7 +5,8 @@
 # runs every entry:
 # - a dataset: sht:dataGraph is one file, sht:shapesGraph the constraints of its profile;
 # - a model: sht:dataGraph is a set of files that belong together, sht:shapesGraph the constraints that need
-#   all of them. The files of dcterms:hasPart are reported, those of dcterms:requires are only loaded.
+#   all of them. dcterms:hasPart are the files in the folder of an area, they are reported. dcterms:requires are
+#   the files they depend on, they are only loaded.
 # Of the constraints of a dataset, those that count within it (cardinality, sh:closed, class counts, the
 # classes of the profile) run on the file alone, the others with the model.
 #
@@ -28,6 +29,16 @@
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Missing dependencies: the file needs these files, but its header does not lead to them.
+
+<../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml>
+    dcterms:requires
+        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml> .
+
+<../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml>
+    dcterms:requires
+        <../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml> .
 
 <#EQ-SV-SSH-TP-model> a owl:Ontology ;
     owl:imports
