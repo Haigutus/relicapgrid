@@ -3,14 +3,8 @@
 Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result.
 
 The ncp-2.5 files of Instance/ and the shapes they are validated with, in the vocabulary of the W3C SHACL
-test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/). buildScripts/validate_instances.py
-runs every entry:
-- a model, with a label: files that belong together, and the constraints that need all of them.
-  dcterms:hasPart are the files in the folder of an area, they are reported.
-  dcterms:requires are the files they depend on, they are only loaded.
-- a dataset: one file and the constraints of its profile.
-  dcterms:requires are files it needs, but its header does not lead to. They are loaded as if the header named them.
-A shapes graph is the owl:versionIRI of a shape file, or imports such files.
+test suite (https://w3c.github.io/data-shapes/data-shapes-test-suite/). First the sets of shape files and of
+instance files, then the entries that use them. buildScripts/validate_instances.py runs every entry.
 
 Files in no entry:
 - Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: no profile with shapes in its header
@@ -31,1138 +25,1134 @@ Files in no entry:
     xmlns:dcterms="http://purl.org/dc/terms/"
     xmlns:mf="http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#"
     xmlns:sht="http://www.w3.org/ns/shacl-test#">
+
+  <!-- Shapes: every shape file of a set, by its owl:versionIRI. -->
+  <owl:Ontology rdf:about="#AE-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/AssessedElement-Simple/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/AssessedElement/2.4"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#AS-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/AvailabilitySchedule-Simple/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/AvailabilitySchedule/2.4"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#CO-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/Contingency-Simple/2.3"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#ER-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/EquipmentReliability-Simple/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/EquipmentReliability/2.5"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#IAM-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ImpactAssessmentMatrix-Simple/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#OR-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ObjectRegistry-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/ObjectRegistry/3.0"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#PS-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PowerSchedule-Simple/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/PowerSchedule/2.5"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#RA-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/RemedialAction-Simple/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/RemedialAction/2.5"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#RAS-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/RemedialActionSchedule-Simple/2.4"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#SAR-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/SecurityAnalysisResult-Simple/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/SecurityAnalysisResult/2.5"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#SHS-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/SteadyStateHypothesisSchedule-Simple/1.1"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/SteadyStateHypothesisSchedule/1.1"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#SIS-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/StateInstructionSchedule-Simple/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/StateInstructionSchedule/2.5"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#SSI-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ClassCount-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/DatasetMetadata-Simple/3.0"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/IdentifiedObject-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/SteadyStateInstruction-Simple/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/SteadyStateInstruction/2.5"/>
+  </owl:Ontology>
+  <owl:Ontology rdf:about="#model-shapes">
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/AssessedElement-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/AvailabilitySchedule-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/Common-Complex/1.1"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/Contingency-Complex/2.3"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/EquipmentReliability-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/ImpactAssessmentMatrix-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PowerSchedule-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/PrefixDeclaration-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/RemedialAction-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/RemedialActionSchedule-Complex/2.4"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/SecurityAnalysisResult-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-con.cim4.eu/StateInstructionSchedule-Complex/2.5"/>
+    <owl:imports rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+  </owl:Ontology>
+
+  <!-- Models: files that belong together. dcterms:hasPart are the files in the folder of an area, they are
+       reported. dcterms:requires are the files they depend on, they are only loaded. -->
+  <rdf:Description rdf:about="#Belgovia">
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_PS.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS_FAP.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SHS.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Belgovia_v1_CO">
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Belgovia_v2_CO">
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Belgovia_v3_CO">
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Belgovia_v4_CO">
+    <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Britheim">
+    <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_AE.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_CO.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SIS.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SSI.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#DC-Espheim-Svedala">
+    <dcterms:hasPart rdf:resource="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_CO.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_RA.xml"/>
+    <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Espheim">
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_AE.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_OR.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Galia">
+    <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_AE.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Jotunheim">
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0030Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0130Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0230Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0330Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0430Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0530Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0630Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0730Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0830Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0930Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1030Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1130Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1230Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1330Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1430Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1530Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1630Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1730Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1830Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1930Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2030Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2130Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2230Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2330Z_IAM_.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_SAR_1030Z_Jotunheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#Svedala">
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_AE.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_AS.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SIS.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SSI.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#boundaryData">
+    <dcterms:hasPart rdf:resource="../Instance/boundaryData/NetworkCode/cimxml/Svedala-Belgovia_CO.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="#commonData">
+    <dcterms:hasPart rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+    <dcterms:hasPart rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
+    <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
+  </rdf:Description>
+
+  <!-- Files that need other files, but their header does not lead to them. They are loaded as if it did. -->
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml">
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS_FAP.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SHS.xml">
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml">
+    <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Britheim/NetworkCode/cimxml/Britheim_AE.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Britheim/NetworkCode/cimxml/Britheim_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml">
+    <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_RA.xml">
+    <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_AE.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml">
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_OR.xml">
+    <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml">
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_AE.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml">
+    <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0130Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0230Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0330Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0430Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0530Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0630Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0730Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0830Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0930Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1030Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1130Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1230Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1330Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1430Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1530Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1630Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1730Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1830Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1930Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_2130Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_2230Z_IAM_.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_AE.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_AS.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml">
+    <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="../Instance/boundaryData/NetworkCode/cimxml/Svedala-Belgovia_CO.xml">
+    <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
+  </rdf:Description>
+
+  <!-- The entries with a label: a model and the constraints that need all its files.
+       The others: one file and the constraints of its profile. -->
   <mf:Manifest rdf:about="">
     <mf:entries rdf:parseType="Collection">
       <sht:Validate>
         <rdfs:label>nc-Belgovia</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Belgovia">
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_PS.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS_FAP.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SHS.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Belgovia"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Belgovia_v1_CO</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Belgovia_v1_CO">
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Belgovia_v1_CO"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Belgovia_v2_CO</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Belgovia_v2_CO">
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Belgovia_v2_CO"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Belgovia_v3_CO</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Belgovia_v3_CO">
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Belgovia_v3_CO"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Belgovia_v4_CO</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Belgovia_v4_CO">
-              <dcterms:hasPart rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Belgovia_v4_CO"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Britheim</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Britheim">
-              <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_AE.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_CO.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SIS.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SSI.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Britheim"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-DC-Espheim-Svedala</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#DC-Espheim-Svedala">
-              <dcterms:hasPart rdf:resource="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_CO.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_RA.xml"/>
-              <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#DC-Espheim-Svedala"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Espheim</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Espheim">
-              <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_AE.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_OR.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Espheim"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Galia</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Galia">
-              <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_AE.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Galia"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Jotunheim</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Jotunheim">
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0030Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0130Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0230Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0330Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0430Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0530Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0630Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0730Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0830Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0930Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1030Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1130Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1230Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1330Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1430Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1530Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1630Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1730Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1830Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1930Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2030Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2130Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2230Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2330Z_IAM_.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Jotunheim/NetworkCode/2D_SAR_1030Z_Jotunheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Jotunheim"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-Svedala</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#Svedala">
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_AE.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_AS.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SIS.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SSI.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#Svedala"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-boundaryData</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#boundaryData">
-              <dcterms:hasPart rdf:resource="../Instance/boundaryData/NetworkCode/cimxml/Svedala-Belgovia_CO.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#boundaryData"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <rdfs:label>nc-commonData</rdfs:label>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="#commonData">
-              <dcterms:hasPart rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-              <dcterms:hasPart rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml"/>
-              <dcterms:requires rdf:resource="../Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/NCP/AllComplex/2.5"/>
+          <sht:dataGraph rdf:resource="#commonData"/>
+          <sht:shapesGraph rdf:resource="#model-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Belgovia -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/AssessedElement/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml"/>
+          <sht:shapesGraph rdf:resource="#AE-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/EquipmentReliability/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_ER.xml"/>
+          <sht:shapesGraph rdf:resource="#ER-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_PS.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/PowerSchedule/2.5"/>
+          <sht:shapesGraph rdf:resource="#PS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialAction/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RA.xml"/>
+          <sht:shapesGraph rdf:resource="#RA-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS_FAP.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS_FAP.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SHS.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/SteadyStateHypothesisSchedule/1.1"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SHS.xml"/>
+          <sht:shapesGraph rdf:resource="#SHS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_AE.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/StateInstructionSchedule/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_SIS.xml"/>
+          <sht:shapesGraph rdf:resource="#SIS-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Belgovia_v1_CO -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v1_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Belgovia_v2_CO -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v2_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Belgovia_v3_CO -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v3_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Belgovia_v4_CO -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Dataset_version_dependency/Belgovia_v4_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Britheim -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Britheim/NetworkCode/cimxml/Britheim_AE.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/AssessedElement/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_AE.xml"/>
+          <sht:shapesGraph rdf:resource="#AE-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Britheim/NetworkCode/cimxml/Britheim_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/EquipmentReliability/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_ER.xml"/>
+          <sht:shapesGraph rdf:resource="#ER-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SIS.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/StateInstructionSchedule/2.5"/>
+          <sht:shapesGraph rdf:resource="#SIS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Britheim/NetworkCode/cimxml/Britheim_SSI.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/SteadyStateInstruction/2.5"/>
+          <sht:shapesGraph rdf:resource="#SSI-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- DC-Espheim-Svedala -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_RA.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialAction/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/DC-Espheim-Svedala/NetworkCode/cimxml/DC-Espheim-Svedala_RA.xml"/>
+          <sht:shapesGraph rdf:resource="#RA-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Espheim -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_AE.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/AssessedElement/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_AE.xml"/>
+          <sht:shapesGraph rdf:resource="#AE-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/EquipmentReliability/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
+          <sht:shapesGraph rdf:resource="#ER-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_OR.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_ER.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ObjectRegistry/3.0"/>
+          <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_OR.xml"/>
+          <sht:shapesGraph rdf:resource="#OR-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialAction/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
+          <sht:shapesGraph rdf:resource="#RA-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RA.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/StateInstructionSchedule/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SIS.xml"/>
+          <sht:shapesGraph rdf:resource="#SIS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_SSI.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/SteadyStateInstruction/2.5"/>
+          <sht:shapesGraph rdf:resource="#SSI-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Galia -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_AE.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/AssessedElement/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_AE.xml"/>
+          <sht:shapesGraph rdf:resource="#AE-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/EquipmentReliability/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_ER.xml"/>
+          <sht:shapesGraph rdf:resource="#ER-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialAction/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RA.xml"/>
+          <sht:shapesGraph rdf:resource="#RA-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Jotunheim -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0030Z_IAM_.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0130Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0130Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0230Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0230Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0330Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0330Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0430Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0430Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0530Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0530Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0630Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0630Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0730Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0730Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0830Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0830Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_0930Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_0930Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1030Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1030Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1130Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1130Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1230Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1230Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1330Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1330Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1430Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1430Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1530Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Galia/NetworkCode/cimxml/Galia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1530Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1630Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1630Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1730Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1730Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1830Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Belgovia/NetworkCode/cimxml/Belgovia_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1830Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_1930Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_1930Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2030Z_IAM_.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_2130Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Espheim/NetworkCode/cimxml/Espheim_RAS.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2130Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Jotunheim/NetworkCode/2D_IAM_2230Z_IAM_.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2230Z_IAM_.xml"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_IAM_2330Z_IAM_.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ImpactAssessmentMatrix/2.4"/>
+          <sht:shapesGraph rdf:resource="#IAM-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Jotunheim/NetworkCode/2D_SAR_1030Z_Jotunheim.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/SecurityAnalysisResult/2.5"/>
+          <sht:shapesGraph rdf:resource="#SAR-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- Svedala -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_AE.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/AssessedElement/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_AE.xml"/>
+          <sht:shapesGraph rdf:resource="#AE-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_AS.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/AvailabilitySchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_AS.xml"/>
+          <sht:shapesGraph rdf:resource="#AS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/EquipmentReliability/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_ER.xml"/>
+          <sht:shapesGraph rdf:resource="#ER-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_RAS_simple.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialAction/2.5"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RA.xml"/>
+          <sht:shapesGraph rdf:resource="#RA-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_proposed.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_Jotunheim_agreed.xml"/>
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/RemedialActionSchedule/2.4"/>
+          <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_RAS_acceptance_proposal.xml"/>
+          <sht:shapesGraph rdf:resource="#RAS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SIS.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/StateInstructionSchedule/2.5"/>
+          <sht:shapesGraph rdf:resource="#SIS-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/Svedala/NetworkCode/cimxml/Svedala_SSI.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/SteadyStateInstruction/2.5"/>
+          <sht:shapesGraph rdf:resource="#SSI-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- boundaryData -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
-          <sht:dataGraph>
-            <rdf:Description rdf:about="../Instance/boundaryData/NetworkCode/cimxml/Svedala-Belgovia_CO.xml">
-              <!-- missing in the header -->
-              <dcterms:requires rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-            </rdf:Description>
-          </sht:dataGraph>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/Contingency/2.3"/>
+          <sht:dataGraph rdf:resource="../Instance/boundaryData/NetworkCode/cimxml/Svedala-Belgovia_CO.xml"/>
+          <sht:shapesGraph rdf:resource="#CO-shapes"/>
         </mf:action>
       </sht:Validate>
       <!-- commonData -->
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/EquipmentReliability/2.5"/>
+          <sht:shapesGraph rdf:resource="#ER-shapes"/>
         </mf:action>
       </sht:Validate>
       <sht:Validate>
         <mf:action rdf:parseType="Resource">
           <sht:dataGraph rdf:resource="../Instance/commonData/NetworkCode/cimxml/Org-NineRealms_CD_OR.xml"/>
-          <sht:shapesGraph rdf:resource="https://ap-val.cim4.eu/ObjectRegistry/3.0"/>
+          <sht:shapesGraph rdf:resource="#OR-shapes"/>
         </mf:action>
       </sht:Validate>
     </mf:entries>
