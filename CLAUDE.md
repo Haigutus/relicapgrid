@@ -32,9 +32,12 @@ Instance/
 buildScripts/
   create_cgm_zip.py       # Assembles CGM import zip packages
   validate_relicap.py     # Dangling-reference / duplicate-ID / UUID checks, writes CSV reports
-  prof_map.py             # DX-PROF descriptors -> SHACL shape paths (used by validate_instances)
-  validate_instances.py   # SHACL + schema validation of all instance files (PROF-driven, CI)
-  schemas/                # vendored NCP 2.5-dev export schema (triplets format; SOURCE.json = provenance)
+  validate_instances.py   # SHACL + schema validation of all instance files (CI), runs the entries of validation/
+  generate_validation.py  # Writes validation/ from the PROF descriptors and the instance headers
+
+validation/               # DERIVED, committed — run generate_validation.py
+  cgmes-3.0.rdf           # Which CGMES 3.0 files are validated with which shapes (W3C SHACL test suite manifest)
+  ncp-2.5.rdf             # The same for the Network Code Profiles
 
 tests/
   test_validation.py   # pytest suite: dangling refs, duplicate IDs, UUID format
@@ -142,18 +145,27 @@ uv run buildScripts/validate_instances.py --apl cgmes-3.0=.apl-cgmes --apl ncp-2
 # SARIF + sh:ValidationReports + summary.md written to reports/
 ```
 
-Policies encoded in `validate_instances.py` (each documented at its constant):
-- Boundary datasets declare no application profile → validated as CGMES
-  `CoreEquipment-EU/3.0` (`BOUNDARY_PROFILE_FIX`, hardcoded until the headers declare it).
-- `Instance/Jotunheim/GridSituation/cimxml/` duplicates `Instance/Jotunheim/NetworkCode/`
-  (same dataset UUIDs) and is skipped; `Dataset_version_dependency/` files are validated
-  alone, never in a union frame.
-- NC shape sets come from the PROF `role/validation` aggregates (`owl:imports` resolved in
-  the checkout; APL `sh:deactivated` honoured by dropping those shapes' findings — triplets
-  0.2.0 does not do it at compile). The closure-scoped comparison run (`closure-ncp-2.5.sarif`,
-  summary diff) is informational until adopted; `--no-closure` skips it.
-- The NCP 2.5-dev export schema is vendored in `buildScripts/schemas/` until a triplets
-  release ships it; regenerate from the APL `NCP/RDFS` with triplets' `cim_rdfs_to_json.py`.
+What is validated with which shapes is in `validation/cgmes-3.0.rdf` and `validation/ncp-2.5.rdf`. They list
+every instance file and every shape file that runs. They are generated, but committed, so every change of what CI runs
+is visible in a pull request:
+
+```bash
+uv run buildScripts/generate_validation.py   # after a change of instance files, headers or application profiles
+git add validation
+```
+
+- The shapes of a profile come from the PROF descriptors of CGMES-AP and NC-AP, the profile of a file and the
+  files it depends on from its header. What neither says is a rule at the top of `generate_validation.py`.
+- **A missing dependency** is a file that a file needs, but its header does not lead to, directly or through other
+  files: the data refers to its objects, or it is the SSH file that defines the scenario of a Steady State
+  Instruction file. It is loaded anyway, and listed in `validation/` and in `summary.md`. Fix it in the header
+  (`dcterms:requires`, `md:Model.DependentOn`).
+- CI fails when the committed files are not up to date (`--check`).
+- **A dataset** (one file) runs with the constraints of its profile, **a model** (the files of an area) with the
+  constraints that need several files. The files a model depends on are loaded, but not reported there. An SSI file
+  and each version of a dataset is a model of its own. Every constraint runs once: those of a profile that look at a
+  referenced object, such as its class, run with the model, but only for the files of that profile.
+- The export schemas of CGMES 3.0 and NCP 2.5 come from triplets (`triplets.export_schema`).
 
 Dangling-reference / duplicate-ID / UUID checks (separate, tabular):
 

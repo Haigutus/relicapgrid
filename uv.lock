@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -188,19 +188,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/cb/08/50dd7fd0c64775d3d6309f35c0cc9a9d635f392f94ee2c4f9122404f7f86/owlrl-7.6.2.tar.gz", hash = "sha256:c743f35c2d908396e77823852bb1ebbce88340cd49961493983bec42c93283a8", size = 48564, upload-time = "2026-07-08T08:38:26.462Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4a/5e/314be7440bf28dbd47f85321a7434c5b74179a762228487d6493c01bddce/owlrl-7.6.2-py3-none-any.whl", hash = "sha256:83347bf7f133979e87b2b18695d51d25510b99cec3f6919b5df05d4fbf058ae0", size = 55814, upload-time = "2026-07-08T08:38:23.842Z" },
-]
-
-[[package]]
-name = "oxrdflib"
-version = "0.5.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyoxigraph" },
-    { name = "rdflib" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ec/97/589f244d9a12e033f5216595ef17e7975aabe7f906f709a3a8d1cde37288/oxrdflib-0.5.0.tar.gz", hash = "sha256:f83148e2c6d443f7718c6e8936c6b89e36ebb4f1002da69e8f0656e8fb5a0df2", size = 7708, upload-time = "2025-09-13T19:11:32.584Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c6/f7/9cee8d87f202f88d93179db083508c898deac42b235ff20ade1f456770a1/oxrdflib-0.5.0-py3-none-any.whl", hash = "sha256:dbe7b57bddca1b2acaf93c71ce3cf2022be8e673052e05ad317682cb9c56b559", size = 9925, upload-time = "2025-09-13T19:11:31.368Z" },
 ]
 
 [[package]]
@@ -479,7 +466,7 @@ requires-dist = [
     { name = "pytest" },
     { name = "rdflib", specifier = ">=7.0.0" },
     { name = "tabulate", specifier = ">=0.10.0" },
-    { name = "triplets", extras = ["polars", "oxigraph", "validation"], specifier = "==0.2.0" },
+    { name = "triplets", extras = ["polars", "oxigraph", "validation"], specifier = "==0.3.2" },
 ]
 
 [[package]]
@@ -502,28 +489,30 @@ wheels = [
 
 [[package]]
 name = "triplets"
-version = "0.2.0"
+version = "0.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "lxml" },
     { name = "pandas" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e2/41/9c5705f83455413c35f7dd366bf66e1aba739869743b2d2784b1a1c79e50/triplets-0.2.0.tar.gz", hash = "sha256:5262e7ef618c9cc803560070bffcd4cf259f8c91183c837cf5a694ce8836e6bd", size = 2737600, upload-time = "2026-08-26T14:04:42.702Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a6/67/314339246c57c78a171b19f4faae9a912b20e26386840d2c0f4bc4db287c/triplets-0.3.2.tar.gz", hash = "sha256:c6a5b978c8faf7ace38ae117954ffe5c5c4366d6786a5e3c4eb106ff2489f834", size = 4042184, upload-time = "2027-01-01T00:41:29.172Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/23/03/d5c37fd0d8932a9abd3d675f50b0d09bbc2d7acfeb7631d2b1266c9d9446/triplets-0.2.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:76e22a2de8953c97a30755cb07fc045266360552ebf5c79c2c3885bdb861ad40", size = 2458392, upload-time = "2026-08-26T14:04:28.039Z" },
-    { url = "https://files.pythonhosted.org/packages/3d/f0/604248f8d7fad08921502d4a60edfb837dcd9aa1a4f8ce5066b04859955c/triplets-0.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:75fc30559a1749fd11c2773a3119929b0cbf8c1385f22e98a5cc9cc62474ac2e", size = 5127209, upload-time = "2026-08-26T14:04:29.599Z" },
-    { url = "https://files.pythonhosted.org/packages/3d/4c/255989991b61441116e5acda7c659c050ee72e3eeea371671b7503c9cb40/triplets-0.2.0-cp312-cp312-win_amd64.whl", hash = "sha256:a2acec45809f5c621840f41006e8fd37ccdd22cb3565e8cb782da73033d0a72f", size = 2498790, upload-time = "2026-08-26T14:04:31.138Z" },
-    { url = "https://files.pythonhosted.org/packages/14/9f/972c876f4f4cd09643a77233aced15b42d4c54d75ca3ace8f2511a1ed9bd/triplets-0.2.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:7a68ec607ebec1451cf98a1465ee1beeeb580f8c77724255e5285c9b439bcbdc", size = 2457884, upload-time = "2026-08-26T14:04:32.787Z" },
-    { url = "https://files.pythonhosted.org/packages/3d/f8/af81a0bcdbbf68ca2781f3bd4bf926ea528f819df45a1eff62fc6f9b5e07/triplets-0.2.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:131c16bf113a954da82d95501784a4cfa104d02c8f8953205eb9cc43ffa3a1f7", size = 5122518, upload-time = "2026-08-26T14:04:34.625Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/dd/30cde8e4c55388df5b9c5c10dcecfb5790a2dc884c357cdd1aad9ea80b83/triplets-0.2.0-cp313-cp313-win_amd64.whl", hash = "sha256:d96fffde3d874b20a858177c0ec89ca6e4388f4e8fd23a2b59d7646330a00e4e", size = 2498384, upload-time = "2026-08-26T14:04:36.283Z" },
-    { url = "https://files.pythonhosted.org/packages/b2/ad/fe0f3fb74868e0b1719e1311e680b731af1727ef14c0b104d68f80b5c6e8/triplets-0.2.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:6d4fc8481fe521317100be342406fbe53c9f6b2a191171995600d1e9b309991b", size = 2458491, upload-time = "2026-08-26T14:04:37.722Z" },
-    { url = "https://files.pythonhosted.org/packages/a9/27/36af754c6b07c1f3e3774f661663db5c1c9522256266baedcfdba15fb6c5/triplets-0.2.0-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c084864cc012e597f6ee9f4a7cf099d4b6ead7ce38ed8685e7515bd461414d52", size = 5118089, upload-time = "2026-08-26T14:04:39.405Z" },
-    { url = "https://files.pythonhosted.org/packages/06/50/6048bdb03fc9b9e013ca3a36a5206f45fe9595b542a1c7d1beb38f7c1963/triplets-0.2.0-cp314-cp314-win_amd64.whl", hash = "sha256:0478f6c749d490c26d3042713b7f4044fc43c21ee95d1e37dd42f3cfc7ebffe1", size = 2491952, upload-time = "2026-08-26T14:04:41.188Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/9e/0171653f1ac924a5c6bdd2b448a1958ddf761406cb30f6e9e31023c953d4/triplets-0.3.2-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:6f15df84a9d7346d0191c5a3d60fc8838dccf14527680f2b7b05c1ab759e0563", size = 3572318, upload-time = "2027-01-01T00:41:11.017Z" },
+    { url = "https://files.pythonhosted.org/packages/a1/8d/b7b074153f21f266efce0292985a0991d05bbf1090cda3b54b7257289faf/triplets-0.3.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2ee6f0e2191b5be154edb01f20da4220d80ea6b452c3c8b4ce45f62cee57dc17", size = 6457848, upload-time = "2027-01-01T00:41:12.356Z" },
+    { url = "https://files.pythonhosted.org/packages/92/26/851ee7ea012132a38d54dc634ee4c5cab6188e7d7504f6b4f810ff3aa7e2/triplets-0.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:aff376b1861272bf1e6db34502be5d0f0c0ae0a9cb9e4915908512163add7373", size = 6555364, upload-time = "2027-01-01T00:41:13.853Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/47/5054bdc355a2540890c1ef3375313ab292f23fbf29c41c91b6fefc5271cf/triplets-0.3.2-cp312-cp312-win_amd64.whl", hash = "sha256:0755af46af4c5f96544432c8fab2bd6623f77bf8423567f7725543bb181d2933", size = 3661212, upload-time = "2027-01-01T00:41:15.551Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/6c/b24bc0dde6e42efbbcf81c68a562eb50b4a1e38e3fe20191490254f829a9/triplets-0.3.2-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:bb502e82b5ae94751d60a2966a15e451ecd5b4b78e23502e19cb83fa6c04ecca", size = 3570623, upload-time = "2027-01-01T00:41:16.84Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/e1/c5b6be494eaa9ffe2de6bc99aae7d1a056f5044376444edcb684f0f80088/triplets-0.3.2-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:4be5ce521dc4f847e9dd57950926bf87fea15be16fabcec77f016a1a6955259f", size = 6441989, upload-time = "2027-01-01T00:41:18.37Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/c3/af3445d9e6ada164e249ee123ccf7da422927f276bad7acfcfe522e963d0/triplets-0.3.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6328b68824084cb1008ab185dfdc7e43c6bb41b61004196df2fddf754304160a", size = 6539758, upload-time = "2027-01-01T00:41:19.877Z" },
+    { url = "https://files.pythonhosted.org/packages/53/b7/eb1dc2e9b4cccd5cfaddff701c19d9677cd2cb73552ee1c77c54e6297686/triplets-0.3.2-cp313-cp313-win_amd64.whl", hash = "sha256:578acabf4a4e8efcc45680089fb142e0fe2d5340994b78f83fbce7aa512ea10c", size = 3659316, upload-time = "2027-01-01T00:41:21.555Z" },
+    { url = "https://files.pythonhosted.org/packages/88/85/0f268d7e1f80544253d705abfb79b1e6f64ab9d07797869f8a348f48fcd7/triplets-0.3.2-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:953a853b2bc92fd99c80afd8db074295a9b5dd50ce45ae0854f97d4bf7f8a8aa", size = 3572112, upload-time = "2027-01-01T00:41:23.128Z" },
+    { url = "https://files.pythonhosted.org/packages/98/94/92ffe45ff3030d6874c9b3fad3002d9bcf249de6d3ac59807fbb74c98440/triplets-0.3.2-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:258e92089626bd093ea55f82550a140c3143eaf8d653fff5093920fb3a9a6334", size = 6439229, upload-time = "2027-01-01T00:41:24.595Z" },
+    { url = "https://files.pythonhosted.org/packages/10/db/67a23130117412462c9b4e8f4a3045f501892ad4a995b8930bcfe6f40839/triplets-0.3.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9ebcb186fe9ff5b74d3a2653899c1ed8f5359cb6480abcb67f678836f6e64286", size = 6520479, upload-time = "2027-01-01T00:41:26.144Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/78/5d0761af693b7a15cf8d9eefb2b6bea5536a665b4e22c67d04cbf374132b/triplets-0.3.2-cp314-cp314-win_amd64.whl", hash = "sha256:e721ca838588abf83fcc373ebd1597eb4b4e35c7b77baa7799d85236fd0a527e", size = 3676849, upload-time = "2027-01-01T00:41:27.765Z" },
 ]
 
 [package.optional-dependencies]
 oxigraph = [
-    { name = "oxrdflib" },
     { name = "pyoxigraph" },
 ]
 polars = [
