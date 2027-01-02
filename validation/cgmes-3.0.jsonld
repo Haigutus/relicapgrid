@@ -1,0 +1,1101 @@
+{
+  "@context": {
+    "mf": "http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#",
+    "sht": "http://www.w3.org/ns/shacl-test#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "id": "@id",
+    "type": "@type",
+    "Manifest": "mf:Manifest",
+    "Validate": "sht:Validate",
+    "Ontology": "owl:Ontology",
+    "comment": "rdfs:comment",
+    "label": "rdfs:label",
+    "entries": {
+      "@id": "mf:entries",
+      "@container": "@list"
+    },
+    "action": "mf:action",
+    "dataGraph": "sht:dataGraph",
+    "shapesGraph": "sht:shapesGraph",
+    "hasPart": {
+      "@id": "dcterms:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "requires": {
+      "@id": "dcterms:requires",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "missingInHeader": {
+      "@id": "dcterms:requires",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "imports": {
+      "@id": "owl:imports",
+      "@type": "@id",
+      "@container": "@set"
+    }
+  },
+  "id": "",
+  "type": "Manifest",
+  "comment": [
+    "Written by buildScripts/generate_validation.py. Do not edit: run the script and commit the result. buildScripts/validate_instances.py runs every entry.",
+    "An entry with a label is a model: files that belong together, and the constraints that need all of them. hasPart: the files in the folder of an area, they are reported. requires: the files they depend on, they are only loaded.",
+    "An entry without a label is a dataset: one file and the constraints of its profile. missingInHeader: files it needs, but its header does not lead to. They are loaded as if the header named them.",
+    "A shapesGraph is the owl:versionIRI of a shape file, or imports such files.",
+    "No entry for Instance/Svedala/NetworkCode/cimxml/Svedala_FAP_PV.xml: no profile with shapes in its header",
+    "No entry for Instance/referenceData/NetworkCode/cimxml/Activity-Collection_RD.xml: no profile with shapes in its header",
+    "No entry for Instance/referenceData/NetworkCode/cimxml/ConfidentialityScheme_RD.xml: no profile with shapes in its header",
+    "No entry for Instance/referenceData/NetworkCode/cimxml/ConformTo-Collection-NCP-2-5_RD.xml: no profile with shapes in its header",
+    "No entry for Instance/referenceData/NetworkCode/cimxml/LicenseScheme_RD.xml: no profile with shapes in its header",
+    "No entry for Instance/referenceData/NetworkCode/cimxml/PropertyReference-ReferenceData.xml: no profile with shapes in its header",
+    "No entry for Instance/referenceData/NetworkCode/cimxml/Test-Frame-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header",
+    "No entry for Instance/referenceData/NetworkCode/cimxml/Test-Model-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header",
+    "No entry for Instance/referenceData/NetworkCode/cimxml/Test-Party-Collection-ReliCapGrid_RD.xml: no profile with shapes in its header",
+    "No entry for Instance/Jotunheim/GridSituation/: copies of other files"
+  ],
+  "entries": [
+    {
+      "type": "Validate",
+      "label": "cgmes-Belgovia",
+      "action": {
+        "dataGraph": {
+          "id": "#Belgovia",
+          "hasPart": [
+            "../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml",
+            "../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SV_1.xml",
+            "../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_TP_1.xml",
+            "../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-Britheim",
+      "action": {
+        "dataGraph": {
+          "id": "#Britheim",
+          "hasPart": [
+            "../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml",
+            "../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SV_1.xml",
+            "../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_TP_1.xml",
+            "../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-DC-Espheim-Svedala",
+      "action": {
+        "dataGraph": {
+          "id": "#DC-Espheim-Svedala",
+          "hasPart": [
+            "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml",
+            "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SV_1.xml",
+            "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_TP_1.xml",
+            "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-DC-Nordheim-Galia",
+      "action": {
+        "dataGraph": {
+          "id": "#DC-Nordheim-Galia",
+          "hasPart": [
+            "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml",
+            "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SV_1.xml",
+            "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_TP_1.xml",
+            "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-Espheim",
+      "action": {
+        "dataGraph": {
+          "id": "#Espheim",
+          "hasPart": [
+            "../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml",
+            "../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SV_1.xml",
+            "../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_TP_1.xml",
+            "../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-Galia",
+      "action": {
+        "dataGraph": {
+          "id": "#Galia",
+          "hasPart": [
+            "../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml",
+            "../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SV_1.xml",
+            "../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_TP_1.xml",
+            "../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-Jotunheim",
+      "action": {
+        "dataGraph": {
+          "id": "#Jotunheim",
+          "hasPart": [
+            "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml",
+            "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Britheim_SSH_2.xml",
+            "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Espheim_SSH_2.xml",
+            "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Galia_SSH_2.xml",
+            "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Espheim-Svedala_SSH_2.xml",
+            "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Nordheim-Galia_SSH_2.xml",
+            "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Nordheim_SSH_2.xml",
+            "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Svedala_SSH_2.xml",
+            "../Instance/Jotunheim/ChangeSet/cimxml/20241223T0642Z_2D_Portheim_SSH_2.xml",
+            "../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml",
+            "../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml"
+          ],
+          "requires": [
+            "../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml",
+            "../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml",
+            "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml",
+            "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml",
+            "../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml",
+            "../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml",
+            "../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml",
+            "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml",
+            "../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-Nordheim",
+      "action": {
+        "dataGraph": {
+          "id": "#Nordheim",
+          "hasPart": [
+            "../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SSH_1.xml",
+            "../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SV_1.xml",
+            "../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_TP_1.xml",
+            "../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-Portheim",
+      "action": {
+        "dataGraph": {
+          "id": "#Portheim",
+          "hasPart": [
+            "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml",
+            "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SSH_1.xml",
+            "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SV_1.xml",
+            "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_TP_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-Svedala",
+      "action": {
+        "dataGraph": {
+          "id": "#Svedala",
+          "hasPart": [
+            "../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml",
+            "../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SV_1.xml",
+            "../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_TP_1.xml",
+            "../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"
+          ],
+          "requires": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "#EQ-SV-SSH-TP-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariable-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/StateVariables-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/constraints/IEC61970-456/3.0",
+            "http://iec.ch/TC57/ns/CIM/Topology-EU/constraints/IEC61970-456/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "label": "cgmes-boundary",
+      "action": {
+        "dataGraph": {
+          "id": "#boundary",
+          "hasPart": [
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml",
+            "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml",
+            "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+          ],
+          "requires": []
+        },
+        "shapesGraph": {
+          "id": "#EQ-EQBD-model",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-301/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-1/3.0",
+            "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-600-2/3.0",
+            "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/constraints/IEC61970-301/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Belgovia/Grid/cimxml/20220615T2230Z_2D_Belgovia_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Belgovia/Grid/cimxml/20220615T2230Z__Belgovia_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Britheim/Grid/cimxml/20220615T2230Z_2D_Britheim_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Britheim/Grid/cimxml/20220615T2230Z__Britheim_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z_2D_HVDC-Espheim-Svedala_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/DC-Espheim-Svedala/Grid/cimxml/20220615T2230Z__HVDC-Espheim-Svedala_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z_2D_HVDC-Nordheim-Galia_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/DC-Nordheim-Galia/Grid/cimxml/20220615T2230Z__HVDC-Nordheim-Galia_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Espheim/Grid/cimxml/20220615T2230Z_2D_Espheim_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Espheim/Grid/cimxml/20220615T2230Z__Espheim_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Galia/Grid/cimxml/20220615T2230Z_2D_Galia_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Galia/Grid/cimxml/20220615T2230Z__Galia_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Belgovia_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Britheim_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Espheim_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Galia_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Espheim-Svedala_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_HVDC_Nordheim-Galia_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Nordheim_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20220615T2230Z_2D_Svedala_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/ChangeSet/cimxml/20241223T0642Z_2D_Portheim_SSH_2.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_SV_1.xml",
+          "missingInHeader": [
+            "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Jotunheim/Grid/cimxml/20220615T2230Z_2D_Jotunheim_TP_1.xml",
+          "missingInHeader": [
+            "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"
+          ]
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Nordheim/Grid/cimxml/20220615T2230Z_2D_Nordheim_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Nordheim/Grid/cimxml/20220615T2230Z__Nordheim_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Portheim/Grid/cimxml/20241223T0642Z_2D_Portheim_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SSH_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/SteadyStateHypothesis-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_SV_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/StateVariables-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Svedala/Grid/cimxml/20220615T2230Z_2D_Svedala_TP_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/Topology-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/Svedala/Grid/cimxml/20220615T2230Z__Svedala_EQ_1.xml"
+        },
+        "shapesGraph": {
+          "id": "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0"
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Espheim-Portheim.xml"
+        },
+        "shapesGraph": {
+          "id": "#EQ-EQBD",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0",
+            "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Belgovia.xml"
+        },
+        "shapesGraph": {
+          "id": "#EQ-EQBD",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0",
+            "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Britheim.xml"
+        },
+        "shapesGraph": {
+          "id": "#EQ-EQBD",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0",
+            "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Galia-Nordheim.xml"
+        },
+        "shapesGraph": {
+          "id": "#EQ-EQBD",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0",
+            "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Belgovia.xml"
+        },
+        "shapesGraph": {
+          "id": "#EQ-EQBD",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0",
+            "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/boundaryData/Grid/cimxml/Boundary_Border-Svedala-Espheim.xml"
+        },
+        "shapesGraph": {
+          "id": "#EQ-EQBD",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0",
+            "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Validate",
+      "action": {
+        "dataGraph": {
+          "id": "../Instance/commonData/Grid/cimxml/Grid_CommonData_CGM-CD.xml"
+        },
+        "shapesGraph": {
+          "id": "#EQ-EQBD",
+          "type": "Ontology",
+          "imports": [
+            "http://iec.ch/TC57/ns/CIM/CoreEquipment-EU/Constraints/3.0",
+            "http://iec.ch/TC57/ns/CIM/EquipmentBoundary-EU/Constraints/3.0"
+          ]
+        }
+      }
+    }
+  ]
+}
